@@ -1,5 +1,5 @@
-/* 레버가치 · 원복 객장 입구 (embed.js v1)
-   - 헤더 링크줄(텔레그램 봇 옆)에 「🎮 원복 객장」 버튼을 달고, 누르면 게임을 분할/전체화면으로 연다.
+/* 레버가치 · 개미시티 입구 (embed.js v1)
+   - 헤더 링크줄(텔레그램 봇 옆)에 「🎮 개미시티」 버튼을 달고, 누르면 게임을 분할/전체화면으로 연다.
    - PC(>=900px): 오른쪽 분할 (1/3 · 1/2 선택) / 폰: 전체화면 기본
    - 최대화(⛶)·닫기(✕). 닫으면 게임 연결을 끊는다. 게임은 누를 때만 불러온다. */
 (function () {
@@ -41,8 +41,8 @@
 
   function build() {
     var st = document.createElement('style'); st.textContent = css; document.head.appendChild(st);
-    panel = document.createElement('div'); panel.className = 'wbp'; panel.setAttribute('role', 'dialog'); panel.setAttribute('aria-label', '원복 객장');
-    panel.innerHTML = '<div class="wbb"><span class="t">🎮 원복 객장</span>' +
+    panel = document.createElement('div'); panel.className = 'wbp'; panel.setAttribute('role', 'dialog'); panel.setAttribute('aria-label', '개미시티');
+    panel.innerHTML = '<div class="wbb"><span class="t">🎮 개미시티</span>' +
       '<button type="button" class="rt" data-r="0.34" title="1/3 크기">⅓</button>' +
       '<button type="button" class="rt" data-r="0.5" title="1/2 크기">½</button>' +
       '<button type="button" class="sp" title="위아래로 나누기">⬍ 나누기</button>' +
@@ -119,7 +119,7 @@
     var r = parseFloat(ls(KEY)); if (r > 0.2 && r < 0.8) state.ratio = r;
     var rv = parseFloat(ls(KEYV)); if (rv > 0.2 && rv < 0.9) state.vr = rv; state.sheet = false;
     if (!frame) {
-      frame = document.createElement('iframe'); frame.title = '원복 객장 3D';
+      frame = document.createElement('iframe'); frame.title = '개미시티 3D';
       frame.setAttribute('allow', 'fullscreen; autoplay; clipboard-write');
       frame.setAttribute('loading', 'eager');
       panel.appendChild(frame);
@@ -152,7 +152,7 @@
 
   function init() {
     var links = document.querySelector('.links'); if (!links) return;
-    var a = document.createElement('a'); a.className = 'lk'; a.id = 'wbOpen'; a.textContent = '🎮 원복 객장';
+    var a = document.createElement('a'); a.className = 'lk'; a.id = 'wbOpen'; a.textContent = '🎮 개미시티';
     a.href = 'https://levergachi.github.io/min/room3d.html'; a.target = '_blank'; a.rel = 'noopener';
     a.addEventListener('click', function (e) { e.preventDefault(); open(); });
     var tg = [].filter.call(links.querySelectorAll('a'), function (x) { return /텔레그램/.test(x.textContent); })[0];
@@ -162,7 +162,7 @@
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
   try { var ms = document.createElement('style'); ms.id = 'wbm'; ms.textContent = '@media (max-width:640px){header{padding-top:10px!important}header .who{font-size:12px}header .sub,header .gl{display:none!important}header h1{font-size:19px!important;margin:4px 0!important}header .links{flex-wrap:nowrap!important;overflow-x:auto;gap:6px!important;padding-bottom:4px;-webkit-overflow-scrolling:touch;scrollbar-width:none}header .links::-webkit-scrollbar{display:none}header .links a{flex:0 0 auto;padding:6px 10px!important;font-size:13px!important;white-space:nowrap}#today.on{display:flex;flex-direction:column}#today>#brief{order:-4}#today>#sigs{order:-3}#today>#wbChg{order:-2}}'; document.head.appendChild(ms); } catch (e) {}
-  try { var hj = document.createElement('script'); hj.src = 'hub.js?v=1'; hj.defer = true; document.head.appendChild(hj); } catch (e) {}
+  try { var hj = document.createElement('script'); hj.src = 'hub.js?v=2'; hj.defer = true; document.head.appendChild(hj); } catch (e) {}
   try { var ht = document.createElement('script'); ht.src = 'heat.js?v=1'; ht.defer = true; document.head.appendChild(ht); } catch (e) {}
   try { var xj = document.createElement('script'); xj.src = 'perfx.js?v=1'; xj.defer = true; document.head.appendChild(xj); } catch (e) {}
   try { var cj = document.createElement('script'); cj.src = 'cal.js?v=1'; cj.defer = true; document.head.appendChild(cj); } catch (e) {}

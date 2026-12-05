@@ -23,7 +23,7 @@
     { k: 'my', t: '⭐ 내 종목', f: function () { clickTab('내 종목'); } },
     { k: 'link', t: '🔗 이 종목 링크', f: function () { copyLink(); }, need: '__wbcur' },
     { k: 'share', t: '📤 카드 저장', f: function () { if (window.__wbShare) window.__wbShare(cur); }, need: '__wbcur' },
-    { k: 'game', t: '🎮 원복 객장', f: function () { var o = document.getElementById('wbOpen'); if (o) o.click(); }, need: 'wbOpen' }
+    { k: 'game', t: '🎮 개미시티', f: function () { var o = document.getElementById('wbOpen'); if (o) o.click(); }, need: 'wbOpen' }
   ];
   function css() {
     var s = el('style'); s.id = 'wbHubCss';
