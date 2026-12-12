@@ -88,7 +88,6 @@ footer{margin-top:28px;color:var(--mute);font-size:13px}
 .tag{font-size:12px;background:var(--brand);color:var(--brand-ink);border-radius:6px;padding:1px 7px;margin-left:6px;vertical-align:middle}
 :focus-visible{outline:3px solid var(--brand);outline-offset:2px}
 </style>
-<link rel="stylesheet" href="hub2.css?v=1">
 </head>
 <body>
 <div class="wrap">
@@ -223,9 +222,10 @@ function renderToday(){
   w.innerHTML='<h2>시장 날씨</h2>'+(m.fg!=null?gauge(m.fg)+'<p style="text-align:center;margin:4px 0 0"><b>'+esc(m.label||fear)+'</b></p>'+
     '<p class="mute" style="text-align:center">공포·탐욕 지수 (0 공포 ~ 100 탐욕) · '+esc(m.date||"")+'</p>':'<p class="mute">시장 자료가 아직 없어요.</p>')+
     (m.temp?'<div class="note">'+esc(m.temp.replace(/^🌡\s*/,""))+'</div>':"")+
+    (m.peak?'<div class="note">'+esc(m.peak)+'</div>':"")+
     '<p class="mute">사람들이 겁먹은 구간은 저점반전 신호가 나올 후보가 늘어나는 때이기도 해요. 다만 더 떨어질 수도 있어요.</p>';
   var p=D.perf||{};
-  $("#brief").innerHTML='<h2>오늘의 한 줄</h2><p>'+D.n_stocks+'종목 점검 완료 · 신호가 켜진 종목 <b>'+(D.signals||[]).length+'개</b> · 문턱 <b>'+(D.near||[]).length+'개</b><br><span class="mute">지금까지 신호 '+p.n+'건 · 수익 중 '+(p.plus_pct==null?"-":p.plus_pct.toFixed(0)+"%")+' · 평균 '+pct(p.avg)+'</span></p><p class="mute" style="margin:6px 0 0">손실까지 숨기지 않고 100% 공개하는 신호 원장이에요. 매수 권유가 아닌 조건 알림 기록이에요.</p>';
+  $("#brief").innerHTML='<h2>오늘의 한 줄</h2><p>'+D.n_stocks+'종목 점검 완료 · 신호가 켜진 종목 <b>'+(D.signals||[]).length+'개</b> · 문턱 <b>'+(D.near||[]).length+'개</b><br><span class="mute">지금까지 신호 '+p.n+'건 · 수익 중 '+(p.plus_pct==null?"-":p.plus_pct.toFixed(0)+"%")+' · 평균 '+pct(p.avg)+'</span></p>';
   var s=D.signals||[],a=$("#sigs");
   a.innerHTML='<h2>지금 신호가 켜진 종목</h2>'+(s.length?'<ul class="res">'+s.map(li).join("")+'</ul>':'<p>지금은 신호가 켜진 종목이 없어요. 조건이 다 맞을 때만 알려 드려요.</p>');
   var n=D.near||[],b=$("#near");
@@ -515,7 +515,5 @@ get("glossary.json").then(function(g){GL=g;renderLearn()}).catch(function(){});
 var h0=(location.hash||"").slice(1);if(["today","find","my","play","score","learn","start"].indexOf(h0)>=0)tab(h0);
 })();
 </script>
-<script src="embed.js?v=2" defer></script>
-<script src="hub2.js?v=1" defer></script>
 </body>
 </html>
