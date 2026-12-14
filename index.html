@@ -8,6 +8,14 @@
 <meta property="og:title" content="레버가치 저점반전 신호">
 <meta property="og:description" content="싸졌고, 회사가 튼튼하고, 다시 오르기 시작한 종목만. 틀린 신호까지 그대로 공개해요.">
 <meta property="og:type" content="website">
+<meta property="og:url" content="https://levergachi.github.io/">
+<meta property="og:image" content="https://levergachi.github.io/lgp-icon-512.png">
+<meta property="og:site_name" content="레버가치">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="레버가치 저점반전 신호">
+<meta name="twitter:description" content="싸고 튼튼한 회사가 막 반등한 순간만 골라 알려 드리는 무료 신호 봇.">
+<meta name="twitter:image" content="https://levergachi.github.io/lgp-icon-512.png">
+<meta name="theme-color" content="#0f766e">
 <meta name="google-site-verification" content="Hj6r617DPEfpiiVOZ_ofTGcXp6MTRtVx0sjXL47XplQ" />
 <meta name="naver-site-verification" content="4e57a3c6f1646edcea117f89f0c8e4277862f2ea" />
 <script data-goatcounter="https://levergachi.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
@@ -87,17 +95,59 @@ canvas.chart{width:100%;height:220px;display:block;margin:8px 0}
 footer{margin-top:28px;color:var(--mute);font-size:13px}
 .tag{font-size:12px;background:var(--brand);color:var(--brand-ink);border-radius:6px;padding:1px 7px;margin-left:6px;vertical-align:middle}
 :focus-visible{outline:3px solid var(--brand);outline-offset:2px}
+/* ---- 첫 화면(히어로) ---- */
+.hero-st{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin:10px 0 0;padding-bottom:2px}
+.hero-st::-webkit-scrollbar{display:none}
+.hero-st span{flex:0 0 auto;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:5px 10px;font-size:12.5px;color:var(--ink);white-space:nowrap}
+.hero-st b{font-size:14px}
+.cta2{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0 0}
+.cta2 a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;text-decoration:none;border-radius:14px;padding:9px 8px;font-weight:800;font-size:16px;line-height:1.2;border:2px solid var(--brand);text-align:center}
+.cta2 a.p{background:var(--brand);color:var(--brand-ink)}
+.cta2 a.s{background:var(--card);color:var(--ink)}
+.cta2 small{font-weight:600;font-size:11.5px;opacity:.8}
+.snsrow{display:flex;gap:7px;overflow-x:auto;scrollbar-width:none;margin:10px 0 0;padding-bottom:2px}
+.snsrow::-webkit-scrollbar{display:none}
+.snsrow a{flex:0 0 auto;text-decoration:none;background:var(--chip);color:var(--ink);border:1px solid var(--line);border-radius:999px;padding:7px 12px;font-size:14px;font-weight:700;white-space:nowrap}
+.snsrow a.yt{background:#fff1f2;border-color:#ffd5dc;color:#c0193a}
+.snsrow a.ig{background:#fdf2ff;border-color:#f2d6ff;color:#a21caf}
+@media(min-width:760px){.cta2{max-width:520px}.snsrow{max-width:640px}header h1{font-size:30px}}
+@media(prefers-color-scheme:dark){.snsrow a.yt{background:#3a1420;border-color:#5a1f30;color:#ff8098}.snsrow a.ig{background:#35163d;border-color:#4d2158;color:#f0a6ff}}
+details.gl summary{cursor:pointer;color:var(--ink);font-size:14px;list-style:none;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+details.gl summary::-webkit-details-marker{display:none}
+details.gl summary::after{content:'▾';margin-left:auto;color:var(--mute);font-size:12px}
+details.gl[open] summary::after{content:'▴'}
+.sigmore{font-size:13px;color:var(--mute);margin:-2px 0 8px}
+#sigs{scroll-margin-top:70px}
+/* ---- 휴대폰 하단 메뉴 ---- */
+.mnav{display:none}
+@media(max-width:999px){
+ .mnav{display:flex;position:fixed;left:8px;right:8px;bottom:max(8px,env(safe-area-inset-bottom));z-index:28;background:var(--card);border:1px solid var(--line);border-radius:20px;box-shadow:0 8px 26px rgba(0,0,0,.18);padding:5px}
+ .mnav button{flex:1;border:0;background:none;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;font:inherit;font-size:11.5px;color:var(--mute);border-radius:15px;padding:4px 0;cursor:pointer}
+ .mnav button i{font-style:normal;font-size:19px;line-height:1}
+ .mnav button[aria-current="true"]{color:var(--brand);background:var(--chip);font-weight:700}
+ body.pl-open .mnav{display:none}
+ .wrap{padding-bottom:104px}
+}
 </style>
 </head>
 <body>
 <div class="wrap">
 <header>
-<div class="who"><b>레버가치전문가</b><span>직접 만들고 직접 운영하는 무료 신호 봇</span></div>
-<div class="links"><a class="lk pri" href="https://blog.naver.com/leverage_expert" target="_blank" rel="noopener">📝 네이버 블로그</a><a class="lk" href="https://open.kakao.com/o/gq92qKDi" target="_blank" rel="noopener">💬 오픈채팅</a><a class="lk" href="https://t.me/lever_stock_bot?start=web" target="_blank" rel="noopener">✈️ 텔레그램 봇</a></div>
-<h1>레버가치 저점반전 신호</h1>
-<p class="sub">싸졌고, 회사가 튼튼하고, 다시 오르기 시작한 종목만 골라 알려 주는 무료 봇이에요. 맞은 신호도 틀린 신호도 그대로 공개해요.</p>
-<div class="gl" id="gradeline"><b>등급</b> 100점 만점 <span class="gp"><span class="gb g-S">S</span> 72점↑</span><span class="gp"><span class="gb g-A">A</span> 60점↑</span><span class="gp"><span class="gb g-B">B</span> 45점↑</span><span class="gp"><span class="gb g-C">C</span> 30점↑</span><span class="gp"><span class="gb g-D">D</span> 그 아래</span>
-<details><summary>기준 자세히</summary><p class="mute">점수 = 눌림목 35점 + 회사 체력 40점 + 반등 신호 25점. <b>A등급 이상</b>이면서 세 조건이 각자 최소 기준을 넘으면 '신호'로 알려요. ETF는 기준이 조금 낮아요(S 56·A 46·B 35·C 23). 같은 등급 안에서는 +/-로 위아래를 나눠요.</p></details></div>
+<div class="who"><b>레버가치전문가</b><span>매일 500종목 넘게 점검하는 무료 신호 봇</span></div>
+<h1>싸진 좋은 회사, 막 반등한 순간만</h1>
+<p class="sub">눌림목 · 회사 체력 · 반등 신호, 세 가지가 동시에 켜진 종목만 알려 드려요. 오늘 볼 종목을 여기서 바로 확인하세요.</p>
+<div class="hero-st" id="heroStatus" aria-label="오늘 현황"><span>🔎 오늘 자료 불러오는 중…</span></div>
+<div class="cta2">
+<a class="p" href="https://t.me/lever_stock_bot?start=web" target="_blank" rel="noopener">✈️ 신호 받기<small>텔레그램 · 무료</small></a>
+<a class="s" href="https://levergachi.github.io/min/room3d.html" target="_blank" rel="noopener">🐜 개미시티<small>3D 도시에서 놀기</small></a>
+</div>
+<div class="snsrow" aria-label="레버가치 채널">
+<a class="yt" href="https://www.youtube.com/@lega_value" target="_blank" rel="noopener">▶ 유튜브</a>
+<a class="ig" href="https://www.instagram.com/lega_value/" target="_blank" rel="noopener">📷 인스타</a>
+<a href="https://www.threads.com/@lega_value" target="_blank" rel="noopener">🧵 쓰레드</a>
+<a href="https://blog.naver.com/leverage_expert" target="_blank" rel="noopener">📝 블로그</a>
+<a href="https://open.kakao.com/o/gq92qKDi" target="_blank" rel="noopener">💬 오픈채팅</a>
+</div>
 <div id="stale"></div>
 </header>
 <nav role="tablist" aria-label="메뉴">
@@ -112,13 +162,13 @@ footer{margin-top:28px;color:var(--mute);font-size:13px}
 
 <div class="layout"><div class="main">
 <section id="today" class="on">
-<div class="card" id="weather"><h2>시장 날씨</h2><p class="mute">불러오는 중…</p></div>
-<div class="card" id="brief"></div>
-<div class="card" id="dist"></div>
 <div class="card" id="sigs"><h2>지금 신호가 켜진 종목</h2><p class="mute">불러오는 중…</p></div>
 <div class="card" id="near"><h2>문턱까지 온 종목</h2><p class="mute">불러오는 중…</p></div>
+<div class="card" id="weather"><h2>시장 날씨</h2><p class="mute">불러오는 중…</p></div>
+<div class="card" id="dist"></div>
 <div class="card" id="hot" style="display:none"></div>
 <div class="card" id="todayplay"></div>
+<div class="card"><details class="gl" id="gradeline"><summary><b>등급</b> 100점 만점 <span class="gp"><span class="gb g-S">S</span> 72↑</span><span class="gp"><span class="gb g-A">A</span> 60↑</span><span class="gp"><span class="gb g-B">B</span> 45↑</span><span class="gp"><span class="gb g-C">C</span> 30↑</span><span class="gp"><span class="gb g-D">D</span> 그 아래</span></summary><p class="mute">점수 = 눌림목 35점 + 회사 체력 40점 + 반등 신호 25점. <b>A등급 이상</b>이면서 세 조건이 각자 최소 기준을 너으면 '신호'로 알려요. ETF는 기준이 조금 낮아요(S 56·A 46·B 35·C 23). 같은 등급 안에서는 +/-로 위아래를 나눠요.</p></details></div>
 <div class="card"><h2>이 봇은 무엇을 찾나요?</h2>
 <p>네 가지가 동시에 켜지는 순간만 신호로 보내요.</p>
 <div class="cond"><div><span>🧱</span><span><b>눌림목</b><em>충분히 싸지고 바닥을 다졌나</em></span></div>
@@ -174,7 +224,14 @@ footer{margin-top:28px;color:var(--mute);font-size:13px}
 </div>
 <aside id="panel" aria-label="종목 정보"></aside></div>
 <div class="scrim" id="scrim"></div>
-<footer>참고 정보예요 · 매수·매도 권유가 아니에요 · 투자 판단과 책임은 본인에게 있어요.<br>방문 통계는 개인을 알아볼 수 없는 형태로만(쿠키 없이) 집계해요.<br><span id="upd"></span></footer>
+<footer>참고 정보예요 · 매수·매도 권유가 아니에요 · 투자 판단과 책임은 본인에게 있어요.<br>방문 통계는 개인을 알아볼 수 없는 형태로만(쿠키 없이) 집계해요.<br><span id="upd"></span><br><span style="display:block;margin-top:6px"><a href="https://www.youtube.com/@lega_value" target="_blank" rel="noopener" style="color:inherit">유튜브</a> · <a href="https://www.instagram.com/lega_value/" target="_blank" rel="noopener" style="color:inherit">인스타</a> · <a href="https://www.threads.com/@lega_value" target="_blank" rel="noopener" style="color:inherit">쓰레드</a> · <a href="https://blog.naver.com/leverage_expert" target="_blank" rel="noopener" style="color:inherit">블로그</a></span></footer>
+</div>
+<div class="mnav" role="navigation" aria-label="빠른 메뉴">
+<button type="button" data-t="today" aria-current="true"><i>☀️</i>오늘</button>
+<button type="button" data-t="find"><i>🔎</i>종목 찾기</button>
+<button type="button" data-t="my"><i>⭐</i>내 종목</button>
+<button type="button" data-t="score"><i>📊</i>성적표</button>
+<button type="button" data-t="start"><i>✈️</i>시작하기</button>
 </div>
 <script>
 (function(){
@@ -196,10 +253,12 @@ function save(){try{localStorage.setItem("lgp1",JSON.stringify(MEM))}catch(e){}}
 function tab(id){
   document.querySelectorAll("section").forEach(function(s){s.classList.toggle("on",s.id===id)});
   document.querySelectorAll("nav button").forEach(function(b){b.setAttribute("aria-selected",b.dataset.t===id?"true":"false")});
+  document.querySelectorAll(".mnav button").forEach(function(b){b.setAttribute("aria-current",b.dataset.t===id?"true":"false")});
   try{if(!PL.length)history.replaceState(history.state,"","#"+id)}catch(e){}
   if(id==="my")renderMy();if(id==="play")renderPlay();
 }
 document.querySelectorAll("nav button").forEach(function(b){b.addEventListener("click",function(){tab(b.dataset.t)})});
+document.querySelectorAll(".mnav button").forEach(function(b){b.addEventListener("click",function(){tab(b.dataset.t);try{window.scrollTo({top:0,behavior:"smooth"})}catch(e){}})})
 /* ---- 날씨 ---- */
 function gauge(v){
   v=Math.max(0,Math.min(100,Number(v)||0));var a=Math.PI*(1-v/100),cx=150,cy=140,r=110;
@@ -220,16 +279,19 @@ function renderToday(){
   var m=D.market||{},w=$("#weather");
   var fear=m.fg!=null?(m.fg<=25?"극단적 공포":m.fg<=45?"공포":m.fg<55?"중립":m.fg<75?"탐욕":"극단적 탐욕"):"";
   w.innerHTML='<h2>시장 날씨</h2>'+(m.fg!=null?gauge(m.fg)+'<p style="text-align:center;margin:4px 0 0"><b>'+esc(m.label||fear)+'</b></p>'+
-    '<p class="mute" style="text-align:center">공포·탐욕 지수 (0 공포 ~ 100 탐욕) · '+esc(m.date||"")+'</p>':'<p class="mute">시장 자료가 아직 없어요.</p>')+
+    '<p class="mute" style="text-align:center">공포·탐욕 지수 (0 공포 ~ 100 탐욕)'+(m.date?' · 미국장 마감 '+esc(m.date.slice(5).replace("-","/"))+' 기준':'')+'</p>':'<p class="mute">시장 자료가 아직 없어요.</p>')+
     (m.temp?'<div class="note">'+esc(m.temp.replace(/^🌡\s*/,""))+'</div>':"")+
     (m.peak?'<div class="note">'+esc(m.peak)+'</div>':"")+
     '<p class="mute">사람들이 겁먹은 구간은 저점반전 신호가 나올 후보가 늘어나는 때이기도 해요. 다만 더 떨어질 수도 있어요.</p>';
-  var p=D.perf||{};
-  $("#brief").innerHTML='<h2>오늘의 한 줄</h2><p>'+D.n_stocks+'종목 점검 완료 · 신호가 켜진 종목 <b>'+(D.signals||[]).length+'개</b> · 문턱 <b>'+(D.near||[]).length+'개</b><br><span class="mute">지금까지 신호 '+p.n+'건 · 수익 중 '+(p.plus_pct==null?"-":p.plus_pct.toFixed(0)+"%")+' · 평균 '+pct(p.avg)+'</span></p>';
-  var s=D.signals||[],a=$("#sigs");
-  a.innerHTML='<h2>지금 신호가 켜진 종목</h2>'+(s.length?'<ul class="res">'+s.map(li).join("")+'</ul>':'<p>지금은 신호가 켜진 종목이 없어요. 조건이 다 맞을 때만 알려 드려요.</p>');
+  var s=D.signals||[],n2=D.near||[];
+  var hs=$("#heroStatus");
+  if(hs)hs.innerHTML=(m.fg!=null?'<span>😱 '+esc(m.label||fear)+' <b>'+Math.round(m.fg)+'</b></span>':'')+
+    '<span id="hsSig">🟢 신호 <b>'+s.length+'</b>종목</span><span>🟡 문턱 <b>'+n2.length+'</b></span>';
+  var hsig=$("#hsSig");if(hsig){hsig.style.cursor="pointer";hsig.style.borderColor="var(--brand)";hsig.onclick=function(){var t=$("#sigs");if(t)t.scrollIntoView({behavior:"smooth",block:"start"})}}
+  var a=$("#sigs");
+  a.innerHTML='<h2>지금 신호가 켜진 종목 <span class="tag">'+s.length+'</span></h2><p class="sigmore">누르면 네 가지 조건 점수와 차트가 바로 열려요.</p>'+(s.length?'<ul class="res">'+s.map(li).join("")+'</ul>':'<p>지금은 신호가 켜진 종목이 없어요. 조건이 다 맞을 때만 알려 드려요.</p>');
   var n=D.near||[],b=$("#near");
-  b.innerHTML='<h2>문턱까지 온 종목</h2><p class="mute">조건 하나가 부족해서 아직 신호가 아닌 종목이에요.</p>'+(n.length?'<ul class="res">'+n.map(li).join("")+'</ul>':'<p>지금은 없어요.</p>');
+  b.innerHTML='<h2>문턱까지 온 종목 <span class="tag">'+n.length+'</span></h2><p class="mute">조건 하나가 부족해서 아직 신호가 아닌 종목이에요.</p>'+(n.length?'<ul class="res">'+n.map(li).join("")+'</ul>':'<p>지금은 없어요.</p>');
   bindList(a);bindList(b);
   var h=D.hot||[],hh=$("#hot");
   if(h.length){hh.style.display="block";hh.innerHTML='<h2>🔥 많이 본 종목</h2><p class="mute">최근 7일 봇에서 많이 조회된 종목이에요. 조회한 사람은 기록하지 않아요.</p>'+h.map(function(x){return '<button class="chip" data-t="'+esc(x.t)+'">'+esc(x.n)+' · '+x.c+'회</button>'}).join("");
