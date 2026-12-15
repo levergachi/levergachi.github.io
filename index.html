@@ -117,6 +117,21 @@ details.gl summary::-webkit-details-marker{display:none}
 details.gl summary::after{content:'▾';margin-left:auto;color:var(--mute);font-size:12px}
 details.gl[open] summary::after{content:'▴'}
 .sigmore{font-size:13px;color:var(--mute);margin:-2px 0 8px}
+/* ---- 물림 탈출 계산기 ---- */
+input[type=number]{padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit;font-size:20px;font-weight:700;width:130px}
+.calcin{display:flex;align-items:center;gap:8px;margin:4px 0 10px}.calcin span{font-weight:700;color:var(--mute)}
+input[type=range]{width:100%;accent-color:var(--brand);margin:2px 0 6px}
+.calcres{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;margin:10px 0 4px}
+.calcres b{font-size:42px;line-height:1.05;color:var(--up);letter-spacing:-.5px}
+.calcres b.neg{color:var(--dn)}
+.calcres span{font-size:14px;color:var(--mute)}
+.cmpbar{display:grid;gap:10px;margin:12px 0 6px}
+.cmpbar .cb{font-size:13px;color:var(--mute)}
+.cmpbar .cb i{display:block;height:14px;border-radius:7px;margin-top:4px;min-width:4px;transition:width .18s}
+.calcq{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0 0}
+.calcq .chip{border:1px solid var(--line)}
+.calcq .chip[aria-pressed="true"]{background:var(--brand);color:var(--brand-ink);border-color:var(--brand);font-weight:700}
+#calc .stat b{font-size:20px}
 #sigs{scroll-margin-top:70px}
 /* ---- 휴대폰 하단 메뉴 ---- */
 .mnav{display:none}
@@ -154,6 +169,7 @@ details.gl[open] summary::after{content:'▴'}
 <button role="tab" aria-selected="true" data-t="today">오늘</button>
 <button role="tab" aria-selected="false" data-t="find">종목 찾기</button>
 <button role="tab" aria-selected="false" data-t="my">내 종목</button>
+<button role="tab" aria-selected="false" data-t="calc">물림 탈출</button>
 <button role="tab" aria-selected="false" data-t="play">놀이터</button>
 <button role="tab" aria-selected="false" data-t="score">성적표</button>
 <button role="tab" aria-selected="false" data-t="learn">배우기</button>
@@ -164,6 +180,7 @@ details.gl[open] summary::after{content:'▴'}
 <section id="today" class="on">
 <div class="card" id="sigs"><h2>지금 신호가 켜진 종목</h2><p class="mute">불러오는 중…</p></div>
 <div class="card" id="near"><h2>문턱까지 온 종목</h2><p class="mute">불러오는 중…</p></div>
+<div class="card"><h2>🕳 물림 탈출 계산기</h2><p class="mute">-30%면 본전까지 <b>+42.9%</b>. 지금 내 종목은 몇 % 올라야 본전일까요?</p><button class="btn" id="goCalc">내 종목 계산해 보기</button></div>
 <div class="card" id="weather"><h2>시장 날씨</h2><p class="mute">불러오는 중…</p></div>
 <div class="card" id="dist"></div>
 <div class="card" id="hot" style="display:none"></div>
@@ -188,6 +205,35 @@ details.gl[open] summary::after{content:'▴'}
 <div class="card"><h2>⭐ 내 종목</h2><p class="mute">종목 카드의 ⭐ 버튼으로 담아요. 이 폰·이 브라우저에 계속 저장돼요(로그인 필요 없음). 다른 기기로 옮기려면 아래 '내 종목 링크'를 쓰세요.</p>
 <div id="mybanner"></div><ul class="res" id="mylist"></ul>
 <div id="mytools"></div></div>
+</section>
+
+<section id="calc">
+<div class="card">
+<h2>🕳 물림 탈출 계산기</h2>
+<p class="mute">내 종목이 <b>몇 %</b> 빠졌는지 넣으면, <b>본전까지 몇 %</b> 올라야 하는지 바로 나와요.</p>
+<div class="calcin"><input type="number" id="mLoss" value="-30" min="-95" max="-1" step="1" inputmode="numeric" aria-label="내 종목 손실률 퍼센트"><span>%</span><span class="mute" style="font-weight:400;font-size:13px">지금 내 종목</span></div>
+<input type="range" id="mRange" min="-95" max="-1" step="1" value="-30" aria-label="손실률 조절">
+<div class="calcres"><b id="mNeed">+42.9%</b><span>올라야 본전</span></div>
+<div class="cmpbar"><div class="cb">떨어진 폭 <b class="neg" id="mLossTxt">-30%</b><i style="background:var(--dn);width:30%"></i></div><div class="cb">본전까지 필요한 상승 <b class="pos" id="mNeedTxt">+42.9%</b><i style="background:var(--up);width:43%"></i></div></div>
+<div class="calcq" id="mPre"></div>
+<div class="note" id="mStory"></div>
+<div><button class="btn" id="mImg">📤 결과 이미지</button><button class="btn ghost" id="mShare">📱 공유하기</button><button class="btn ghost" id="mLink">🔗 링크 복사</button></div>
+<p class="mute">수수료·세금·환율은 빼고 %로만 단순하게 계산했어요. 매수·매도 권유가 아니에요.</p>
+</div>
+<div class="card">
+<h2>💧 같은 돈을 더 넣으면 (물타기)</h2>
+<p class="mute">지금 가격에서 <b>처음 산 금액의 몇 배</b>를 더 사면 물린 정도가 얼마나 옅어질까요?</p>
+<div class="calcq" id="mAvg"></div>
+<div class="calcres"><b class="neg" id="mAvgLoss">-15.0%</b><span>물린 정도 · 본전까지 <b class="pos" id="mAvgNeed">+17.6%</b></span></div>
+<div class="note warn">물타기는 본전 문턱을 낮추는 대신 그 종목에 거는 돈이 커져요. 회사가 계속 나빠지면 손실 금액도 같이 커져요. 평균단가가 낮아지는 것과 손실이 줄어드는 건 달라요.</div>
+</div>
+<div class="card">
+<h2>왜 반토막은 두 배가 되어야 하나</h2>
+<p>주가가 <b>-50%</b>면 남는 건 절반이에요. 그 절반이 원래 값이 되려면 <b>+100%</b>, 두 배가 되어야 해요. 떨어진 폭과 올라야 하는 폭은 같아 보이지만 계산은 이렇게 달라요.</p>
+<div class="row" style="margin:10px 0"><div class="stat"><span>-10%</span><b>+11.1%</b></div><div class="stat"><span>-20%</span><b>+25%</b></div><div class="stat"><span>-30%</span><b>+42.9%</b></div><div class="stat"><span>-50%</span><b>+100%</b></div><div class="stat"><span>-70%</span><b>+233%</b></div><div class="stat"><span>-80%</span><b>+400%</b></div></div>
+<p class="mute">얼마나 올라야 본전인지 미리 알면, 물타기를 할지 기다릴지 판단이 쉬워져요.</p>
+<div class="note"><b>레버가치는 이걸 미리 하려고 매일 500종목 넘게 봐요.</b><br>싸졌고, 회사가 튼튼하고, 다시 오르기 시작한 종목만 텔레그램으로 알려 드려요. 무료예요.<br><a class="btn" href="https://t.me/lever_stock_bot?start=web" target="_blank" rel="noopener" style="margin-top:10px">✈️ 신호 받기</a><button class="btn ghost" id="mToday">오늘 신호 보기</button></div>
+</div>
 </section>
 
 <section id="play">
@@ -236,7 +282,7 @@ details.gl[open] summary::after{content:'▴'}
 <script>
 (function(){
 "use strict";
-var D=null,ST=null,CH=null,DT=null,QZ=null,GL=null,GD=null,NS=null,shown=0,PAGE=20,CUR=null,PL=[],CK={},CMPV=false,IMP=[],LF=0;
+var D=null,ST=null,CH=null,DT=null,QZ=null,GL=null,GD=null,NS=null,shown=0,PAGE=20,CUR=null,PL=[],CK={},CMPV=false,IMP=[],LF=0,HASHKEEP=false;
 var LEVELS=[[0,"씨앗"],[50,"새싹 주린이"],[150,"차트 좀 보는 주린이"],[300,"눌림목 헌터"],[600,"공포에 사는 사람"],[1000,"레버가치 고수"],[2000,"전설의 저점 사냥꾼"]];
 var BONUS={7:20,30:100,100:300},PTS_OK=10,PTS_NO=2;
 function $(s){return document.querySelector(s)}
@@ -254,7 +300,7 @@ function tab(id){
   document.querySelectorAll("section").forEach(function(s){s.classList.toggle("on",s.id===id)});
   document.querySelectorAll("nav button").forEach(function(b){b.setAttribute("aria-selected",b.dataset.t===id?"true":"false")});
   document.querySelectorAll(".mnav button").forEach(function(b){b.setAttribute("aria-current",b.dataset.t===id?"true":"false")});
-  try{if(!PL.length)history.replaceState(history.state,"","#"+id)}catch(e){}
+  try{if(!PL.length&&!HASHKEEP)history.replaceState(history.state,"","#"+id)}catch(e){}
   if(id==="my")renderMy();if(id==="play")renderPlay();
 }
 document.querySelectorAll("nav button").forEach(function(b){b.addEventListener("click",function(){tab(b.dataset.t)})});
@@ -562,9 +608,70 @@ function initHash(){
     if(a.length){try{history.replaceState(null,"",location.pathname+location.search)}catch(e){}tab("find");PL=a.slice();try{history.pushState({pl:PL.slice()},"","#s="+PL.join(","))}catch(e){}renderPanel()}}
   else if(h.indexOf("my=")===0){IMP=h.slice(3).split(",").filter(function(t){return findS(t)&&MEM.my.indexOf(t)<0}).slice(0,60);tab("my")}
 }
+/* ---- 물림 탈출 계산기 ---- */
+var CAL={loss:30,k:1},CALR=[0.5,1,2,3];
+function fmtp(v){return v>=100?String(Math.round(v)):(Math.round(v*10)/10).toFixed(1)}
+function needUp(x){return x>=100?0:x/(100-x)*100}
+function ev(n){try{if(window.goatcounter&&window.goatcounter.count)window.goatcounter.count({path:"event/calc-"+n,title:n,event:true})}catch(e){}}
+function calcUrl(){return location.origin+location.pathname+"#m="+CAL.loss+(CAL.k!==1?","+CAL.k:"")}
+function renderCalc(){
+  if(!$("#mNeed"))return;
+  var x=CAL.loss,need=needUp(x),mx=Math.max(x,need),nl=x/(1+CAL.k),nn=needUp(nl),left=Math.round(1000*(100-x)/100);
+  if(document.activeElement!==$("#mLoss"))$("#mLoss").value=-x;
+  $("#mRange").value=-x;
+  $("#mNeed").textContent="+"+fmtp(need)+"%";
+  $("#mLossTxt").textContent="-"+x+"%";$("#mNeedTxt").textContent="+"+fmtp(need)+"%";
+  var b1=$("#mLossTxt").nextElementSibling,b2=$("#mNeedTxt").nextElementSibling;
+  if(b1)b1.style.width=Math.max(4,x/mx*100)+"%";
+  if(b2)b2.style.width=Math.max(4,need/mx*100)+"%";
+  $("#mStory").innerHTML="1,000만 원이 <b>"+left.toLocaleString("ko-KR")+"만 원</b>이 됐어요. 여기서 본전(1,000만 원)이 되려면 <b>+"+fmtp(need)+"%</b>가 필요해요."+(need-x>=10?" 떨어진 폭(-"+x+"%)보다 올라야 하는 폭이 "+fmtp(need-x)+"%p 더 커요.":"");
+  $("#mAvgLoss").textContent="-"+fmtp(nl)+"%";
+  $("#mAvgNeed").textContent="+"+fmtp(nn)+"%";
+  document.querySelectorAll("#mPre .chip").forEach(function(c){c.setAttribute("aria-pressed",+c.dataset.v===x?"true":"false")});
+  document.querySelectorAll("#mAvg .chip").forEach(function(c){c.setAttribute("aria-pressed",+c.dataset.k===CAL.k?"true":"false")});
+  var sec=$("#calc");
+  if(sec&&sec.classList.contains("on")){try{history.replaceState(history.state,"","#m="+x+(CAL.k!==1?","+CAL.k:""))}catch(e){}}
+}
+function initCalc(){
+  if(!$("#mPre"))return;
+  $("#mPre").innerHTML=[10,20,30,40,50,70,80].map(function(v){return '<button class="chip" type="button" data-v="'+v+'" aria-pressed="false">-'+v+'%</button>'}).join("");
+  $("#mAvg").innerHTML=CALR.map(function(k){return '<button class="chip" type="button" data-k="'+k+'" aria-pressed="false">'+(k===1?"같은 금액":k+"배")+'</button>'}).join("");
+  $("#mPre").addEventListener("click",function(e){var b=e.target.closest("[data-v]");if(!b)return;CAL.loss=+b.dataset.v;renderCalc();ev("preset")});
+  $("#mAvg").addEventListener("click",function(e){var b=e.target.closest("[data-k]");if(!b)return;CAL.k=+b.dataset.k;renderCalc();ev("avgbuy")});
+  $("#mLoss").addEventListener("input",function(){var raw=String(this.value).replace(/[^0-9]/g,"");if(!raw)return;CAL.loss=Math.min(95,Math.max(1,+raw));renderCalc()});
+  $("#mLoss").addEventListener("blur",function(){renderCalc()});
+  $("#mRange").addEventListener("input",function(){CAL.loss=Math.abs(+this.value);renderCalc()});
+  $("#mLink").addEventListener("click",function(){var u=calcUrl(),ok=false;try{if(navigator.clipboard){navigator.clipboard.writeText(u).catch(function(){});ok=true}else{document.execCommand("copy")}}catch(e){}$("#mLink").textContent=ok?"복사했어요":"길게 눌러 복사: "+u;ev("link")});
+  $("#mShare").addEventListener("click",function(){var t="내 종목 -"+CAL.loss+"% → 본전까지 +"+fmtp(needUp(CAL.loss))+"%",u=calcUrl();
+    if(navigator.share){navigator.share({title:"레버가치 물림 탈출 계산기",text:t,url:u}).catch(function(){})}else{document.querySelector("#mLink").click()}
+    ev("share")});
+  $("#mImg").addEventListener("click",function(){calcCard();ev("img")});
+  $("#mToday").addEventListener("click",function(){tab("today");window.scrollTo(0,0)});
+  $("#goCalc").addEventListener("click",function(){tab("calc");window.scrollTo(0,0)});
+  var h=(location.hash||"").slice(1);
+  if(h.indexOf("m=")===0){var p=h.slice(2).split(","),v=Math.abs(parseInt(p[0],10)||30),k=parseFloat(p[1]);
+    CAL.loss=Math.min(95,Math.max(1,v));if(CALR.indexOf(k)>=0)CAL.k=k;HASHKEEP=true;tab("calc")}
+  renderCalc();HASHKEEP=false;
+}
+function calcCard(){
+  var a=baseCard(),cv=a[0],g=a[1],x=CAL.loss,need=needUp(x),nl=x/(1+CAL.k),nn=needUp(nl),left=Math.round(1000*(100-x)/100);
+  g.fillStyle="#17202a";g.font="bold 60px sans-serif";g.fillText("물림 탈출 계산기",80,235);
+  g.fillStyle="#667085";g.font="34px sans-serif";g.fillText("내 종목이 -"+x+"%일 때, 본전까지는?",80,300);
+  g.fillStyle="#475467";g.font="bold 42px sans-serif";g.fillText("지금 내 종목",80,420);
+  g.fillStyle="#1d4ed8";g.font="bold 130px sans-serif";g.fillText("-"+x+"%",80,545);
+  g.fillStyle="#475467";g.font="bold 42px sans-serif";g.fillText("본전까지 필요",80,635);
+  g.fillStyle="#c2410c";g.font="bold 155px sans-serif";g.fillText("+"+fmtp(need)+"%",80,790);
+  g.fillStyle="#eef2f6";g.fillRect(80,835,920,180);
+  g.fillStyle="#17202a";g.font="bold 36px sans-serif";
+  wrapText(g,"1,000만 원 → "+left.toLocaleString("ko-KR")+"만 원. 다시 1,000만 원이 되려면 +"+fmtp(need)+"%. 너무 멀다.",110,890,860,48);
+  g.fillStyle="#667085";g.font="30px sans-serif";
+  wrapText(g,"같은 돈을 더 넣으면(물타기) -"+fmtp(nl)+"%, 본전까지 +"+fmtp(nn)+"%.",110,1075,860,42);
+  foot(g);saveCanvas(cv,"levergachi-buried-"+x+".png");
+}
 /* ---- 시작 ---- */
 $("#q").addEventListener("input",search);
 renderPanel();
+initCalc();
 get("data.json").then(function(d){D=d;renderToday();renderPerf();renderPlay();renderStale();renderDist()}).catch(function(){
   ["#weather","#sigs","#near","#perf"].forEach(function(s){$(s).innerHTML='<p class="mute">자료를 불러오지 못했어요. 잠시 뒤에 새로고침해 주세요.</p>'})});
 get("stocks.json").then(function(s){ST=s;search();renderMy();renderDist();initHash()}).catch(function(){});
@@ -574,7 +681,7 @@ get("signals.json").then(function(g){var el=$("#sigled");if(!g||!g.items)return;
   el.innerHTML='<h2>📜 신호 원장</h2><p>공개 원장 시작 '+esc(g.start)+' · 전체 '+g.n+'건 (이관 '+g.n_mig+'건 · 공개 '+(g.n-g.n_mig)+'건)</p><p class="mute">'+esc(g.about)+'</p><p><a class="btn ghost" href="signals.json" style="text-decoration:none">원장 원본(signals.json)</a>'+(g.history?'<a class="btn ghost" href="'+esc(g.history)+'" rel="noopener" style="text-decoration:none">GitHub 변경 이력</a>':'')+'</p>'}).catch(function(){});
 get("guide.json").then(function(g){GD=g;renderLearn()}).catch(function(){});
 get("glossary.json").then(function(g){GL=g;renderLearn()}).catch(function(){});
-var h0=(location.hash||"").slice(1);if(["today","find","my","play","score","learn","start"].indexOf(h0)>=0)tab(h0);
+var h0=(location.hash||"").slice(1);if(["today","find","my","calc","play","score","learn","start"].indexOf(h0)>=0)tab(h0);
 })();
 </script>
 </body>
