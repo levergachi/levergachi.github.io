@@ -653,7 +653,8 @@ function initCalc(){
   $("#mImg").addEventListener("click",function(){calcCard();ev("img")});
   $("#mToday").addEventListener("click",function(){tab("today");window.scrollTo(0,0)});
   $("#goCalc").addEventListener("click",function(){tab("calc");window.scrollTo(0,0)});
-  var h=(location.hash||"").slice(1);
+  var h=(location.hash||"").slice(1),qm=(location.search||"").match(/[?&]m=([^&]+)/);
+  if(qm)h="m="+decodeURIComponent(qm[1]);
   if(h.indexOf("m=")===0){var p=h.slice(2).split(","),v=Math.abs(parseInt(p[0],10)||30),k=parseFloat(p[1]);
     CAL.loss=Math.min(95,Math.max(1,v));if(CALR.indexOf(k)>=0)CAL.k=k;HASHKEEP=true;tab("calc")}
   renderCalc();HASHKEEP=false;
