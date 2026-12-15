@@ -219,6 +219,7 @@ input[type=range]{width:100%;accent-color:var(--brand);margin:2px 0 6px}
 <div class="calcq" id="mPre"></div>
 <div class="note" id="mStory"></div>
 <div><button class="btn" id="mImg">📤 결과 이미지</button><button class="btn ghost" id="mShare">📱 공유하기</button><button class="btn ghost" id="mLink">🔗 링크 복사</button></div>
+<div class="calcq" style="margin-top:8px"><a class="chip" id="mX" target="_blank" rel="noopener" style="text-decoration:none">𝕏 에 올리기</a><a class="chip" id="mTh" target="_blank" rel="noopener" style="text-decoration:none">🧵 쓰레드에 올리기</a></div>
 <p class="mute">수수료·세금·환율은 빼고 %로만 단순하게 계산했어요. 매수·매도 권유가 아니에요.</p>
 </div>
 <div class="card">
@@ -628,6 +629,9 @@ function renderCalc(){
   $("#mStory").innerHTML="1,000만 원이 <b>"+left.toLocaleString("ko-KR")+"만 원</b>이 됐어요. 여기서 본전(1,000만 원)이 되려면 <b>+"+fmtp(need)+"%</b>가 필요해요."+(need-x>=10?" 떨어진 폭(-"+x+"%)보다 올라야 하는 폭이 "+fmtp(need-x)+"%p 더 커요.":"");
   $("#mAvgLoss").textContent="-"+fmtp(nl)+"%";
   $("#mAvgNeed").textContent="+"+fmtp(nn)+"%";
+  var txt="내 종목 -"+x+"% → 본전까지 +"+fmtp(need)+"%";
+  if($("#mX"))$("#mX").href="https://twitter.com/intent/tweet?text="+encodeURIComponent(txt+" (레버가치 물림 탈출 계산기)")+"&url="+encodeURIComponent(calcUrl());
+  if($("#mTh"))$("#mTh").href="https://www.threads.net/intent/post?text="+encodeURIComponent(txt+" "+calcUrl());
   document.querySelectorAll("#mPre .chip").forEach(function(c){c.setAttribute("aria-pressed",+c.dataset.v===x?"true":"false")});
   document.querySelectorAll("#mAvg .chip").forEach(function(c){c.setAttribute("aria-pressed",+c.dataset.k===CAL.k?"true":"false")});
   var sec=$("#calc");
