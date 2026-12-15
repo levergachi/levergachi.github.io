@@ -661,11 +661,13 @@ function calcCard(){
   g.fillStyle="#1d4ed8";g.font="bold 130px sans-serif";g.fillText("-"+x+"%",80,545);
   g.fillStyle="#475467";g.font="bold 42px sans-serif";g.fillText("본전까지 필요",80,635);
   g.fillStyle="#c2410c";g.font="bold 155px sans-serif";g.fillText("+"+fmtp(need)+"%",80,790);
-  g.fillStyle="#eef2f6";g.fillRect(80,835,920,180);
-  g.fillStyle="#17202a";g.font="bold 36px sans-serif";
-  wrapText(g,"1,000만 원 → "+left.toLocaleString("ko-KR")+"만 원. 다시 1,000만 원이 되려면 +"+fmtp(need)+"%. 너무 멀다.",110,890,860,48);
-  g.fillStyle="#667085";g.font="30px sans-serif";
-  wrapText(g,"같은 돈을 더 넣으면(물타기) -"+fmtp(nl)+"%, 본전까지 +"+fmtp(nn)+"%.",110,1075,860,42);
+  g.fillStyle="#eef2f6";g.fillRect(80,835,920,200);
+  g.fillStyle="#17202a";g.font="bold 38px sans-serif";g.fillText("1,000만 원 → "+left.toLocaleString("ko-KR")+"만 원",110,890);
+  g.fillStyle="#17202a";g.font="bold 36px sans-serif";g.fillText("본전(1,000만 원)까지 +"+fmtp(need)+"% 필요",110,945);
+  g.fillStyle="#667085";g.font="30px sans-serif";g.fillText("물타기(같은 돈) -"+fmtp(nl)+"% · 본전 +"+fmtp(nn)+"%",110,1000);
+  g.fillStyle="#0f766e";g.fillRect(80,1075,920,140);
+  g.fillStyle="#fff";g.font="bold 38px sans-serif";g.fillText("내 종목은? levergachi.github.io",110,1130);
+  g.font="30px sans-serif";g.fillText("텔레그램 무료 신호 @lever_stock_bot",110,1180);
   foot(g);saveCanvas(cv,"levergachi-buried-"+x+".png");
 }
 /* ---- 시작 ---- */
