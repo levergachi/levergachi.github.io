@@ -3,6 +3,23 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<!-- 새 배포 뒤에도 예전 화면이 남지 않게: 캐시 금지 메타 + 아래 스크립트·스타일은 ?v=20261217 로 버전을 붙인다 -->
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<meta http-equiv="Pragma" content="no-cache">
+<meta http-equiv="Expires" content="0">
+<script>/* 배포 뒤에도 예전 HTML이 캐시에 남아 있으면 한 번만 새로고침해 최신 계산기·시뮬레이터를 보여 준다 */
+(function(){try{
+var B="20261217",K="lgp_build";
+if(sessionStorage.getItem(K)===B)return;
+fetch("build.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.json():null}).then(function(d){
+  if(!d||!d.v||d.v===B)return;
+  if(sessionStorage.getItem(K)===d.v)return;
+  sessionStorage.setItem(K,d.v);
+  var u=new URLSearchParams(location.search);u.set("v",d.v);
+  location.replace(location.pathname+"?"+u.toString()+location.hash);
+}).catch(function(){});
+}catch(e){}})();
+</script>
 <title>레버가치 저점반전 신호</title>
 <meta name="description" content="좋은 회사가 억울하게 싸졌다가 다시 오르기 시작하는 순간을 찾아 알려 주는 무료 봇. 틀린 신호까지 그대로 공개합니다.">
 <meta property="og:title" content="내 종목 몇 % 올라야 본전? — 물림 탈출 계산기">
@@ -463,8 +480,8 @@ canvas.levfan{width:100%;height:224px;display:block;margin:6px 0 0}
 <button type="button" data-t="score"><i>📊</i>성적표</button>
 <button type="button" data-t="start"><i>✈️</i>시작하기</button>
 </div>
-<script src="lev.js"></script>
-<script src="tax.js"></script>
+<script src="lev.js?v=20261217"></script>
+<script src="tax.js?v=20261217"></script>
 <script>
 (function(){
 "use strict";
