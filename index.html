@@ -1022,8 +1022,8 @@ function renderTax(){
   sv.className=r.savedWon>0?"":"zero";
   $("#taxBefore").textContent=taxWonTxt(r.taxBeforeWon);
   $("#taxAfter").textContent=taxWonTxt(r.taxAfterWon);
-  $("#taxBeforeSub").textContent="과세표준 "+taxShort(r.taxableBeforeMan)+" × 22%";
-  $("#taxAfterSub").textContent="과세표준 "+taxShort(r.taxableAfterMan)+" × 22%";
+  $("#taxBeforeSub").textContent=taxShort(r.taxableBeforeMan)+" × 22%";
+  $("#taxAfterSub").textContent=taxShort(r.taxableAfterMan)+" × 22%";
   $("#taxOffset").textContent=r.offsetMan>0?"−"+taxMan(r.offsetMan):"0원";
   $("#taxBase").textContent=taxMan(r.taxableAfterMan);
   $("#taxZeroAt").textContent=r.zeroAtLossMan>0?taxMan(r.zeroAtLossMan):"0원";
