@@ -158,7 +158,7 @@ input[type=range]{width:100%;accent-color:var(--brand);margin:2px 0 6px}
 .levrow{display:grid;grid-template-columns:1fr auto;gap:10px;padding:9px 0;border-bottom:1px solid var(--line);font-size:14px;align-items:baseline}
 .levrow:last-child{border-bottom:0}
 .levrow b{font-variant-numeric:tabular-nums;white-space:nowrap}
-canvas.levfan{width:100%;height:206px;display:block;margin:6px 0 0}
+canvas.levfan{width:100%;height:224px;display:block;margin:6px 0 0}
 .lvk{display:flex;gap:14px;flex-wrap:wrap;font-size:12.5px;color:var(--mute);margin:2px 0 0}
 .lvk i{display:inline-block;width:14px;height:4px;border-radius:2px;margin-right:5px;vertical-align:middle;font-style:normal}
 .levreal{font-size:13.5px;line-height:1.5}
@@ -833,7 +833,7 @@ function drawLevFan(){
   cv.width=Math.round(w*dpr);cv.height=Math.round(h*dpr);
   var g=cv.getContext("2d");g.setTransform(dpr,0,0,dpr,0,0);
   var cs=getComputedStyle(document.documentElement),ink=cs.getPropertyValue("--mute").trim(),up=cs.getPropertyValue("--up").trim(),br=cs.getPropertyValue("--brand").trim(),ln=cs.getPropertyValue("--line").trim();
-  var L0=52,R=6,T=10,B=18;
+  var L0=52,R=6,T=12,B=26;
   var all=fan.lev.p10.concat(fan.lev.p90,[1]);
   var lo=Math.log(Math.max(0.03,Math.min.apply(null,all))),hi=Math.log(Math.max.apply(null,all));
   var pad=(hi-lo)*0.10||0.05;lo-=pad;hi+=pad;
@@ -857,7 +857,7 @@ function renderLevReal(){
   if(!LEV.lj){el.innerHTML='<p class="mute">불러오는 중…</p>';return}
   var row=null;LEV.lj.pairs.forEach(function(x){if(x.lev===p.lev)row=x});
   if(!row){el.innerHTML='<p class="mute">이 쌍은 실제 기록이 아직 없어요.</p>';$("#levRealNote").textContent="";return}
-  $("#levRealNote").innerHTML="실제 종가로 본 최근 "+row.days+"거래일("+esc(row.from)+" ~ "+esc(row.to)+") 기록이에요. 날마다 "+row.L+"배로 리셋된 실제 "+esc(row.lev)+"와 그 결과를 나란히 놓았어요.";
+  $("#levRealNote").innerHTML="실제 종가로 본 최근 "+row.days+"거래일("+esc(row.from)+" ~ "+esc(row.to)+") 기록이에요. 날마다 "+row.L+"배로 리셋되는 실제 상품과 그 결과를 나란히 놓았어요.";
   el.innerHTML=
    '<div><b>'+esc(row.lev)+' '+row.L+'배</b> <b class="'+(row.levRet>=0?"pos":"neg")+'">'+(row.levRet>0?"+":"")+row.levRet.toFixed(1)+'%</b> <span class="mute">(변동성 연 '+Math.round(row.levVol)+'%)</span></div>'+
    '<div><b>'+esc(row.und)+' 본주</b> <b class="'+(row.undRet>=0?"pos":"neg")+'">'+(row.undRet>0?"+":"")+row.undRet.toFixed(1)+'%</b> <span class="mute">(변동성 연 '+Math.round(row.undVol)+'%)</span></div>'+
@@ -889,7 +889,7 @@ function initLev(){
   bind("#levVol",function(v){LEV.vol=+v});
   bind("#levSplit",function(v){LEV.splits=+v});
   bind("#levMu",function(v){LEV.mu=+v});
-  if($("#levFee"))$("#levFee").addEventListener("click",function(e){var b=e.target.closest("[data-fee]");if(!b)return;LEV.fee=+b.dataset.fee;renderLev()});
+  if($("#levFee"))$("#levFee").addEventListener("click",function(e){var b=e.target.closest("[data-fee]");if(!b)return;var f=+b.dataset.fee;if(isFinite(f)&&f>=0)LEV.fee=f;renderLev()});
   if($("#levImg"))$("#levImg").addEventListener("click",function(){levCard();ev("lev-img")});
   if($("#levShare"))$("#levShare").addEventListener("click",function(){var r=LEV.res,tt=levP().lev+" "+levT().label+" 중간 "+man(r.lev.p50)+" vs "+levP().und+" "+man(r.und.p50);
     if(navigator.share){navigator.share({title:"레버가치 3배 비교기",text:tt,url:levUrl()}).catch(function(){})}else{$("#levLink").click()}ev("lev-share")});
