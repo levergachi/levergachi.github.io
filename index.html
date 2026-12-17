@@ -140,11 +140,35 @@ input[type=range]{width:100%;accent-color:var(--brand);margin:2px 0 6px}
 .calcq .chip[aria-pressed="true"]{background:var(--brand);color:var(--brand-ink);border-color:var(--brand);font-weight:700}
 #calc .stat b{font-size:20px}
 #sigs{scroll-margin-top:70px}
+/* ---- 3배 vs 본주 시뮬레이터 ---- */
+.levlab{font-size:13px;color:var(--mute);font-weight:800;margin:14px 0 0;display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap}
+.levlab em{font-style:normal;font-weight:600;opacity:.8}
+.levv{border-radius:14px;padding:13px 15px;background:var(--brand);color:var(--brand-ink);margin:14px 0 0}
+.levv .k{font-size:12.5px;font-weight:800;display:block;opacity:.88}
+.levv .n{font-size:34px;font-weight:800;line-height:1.08;letter-spacing:-.6px;display:block;margin:3px 0 5px}
+.levv .s{font-size:13px;line-height:1.5;opacity:.92;display:block}
+.lev2{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:10px 0 0}
+.lev2 .b{background:var(--chip);border-radius:13px;padding:11px 12px;min-width:0}
+.lev2 .b .t{font-size:12.5px;font-weight:800;display:block}
+.lev2 .b .m{font-size:22px;font-weight:800;line-height:1.2;margin:3px 0 2px;letter-spacing:-.4px;display:block}
+.lev2 .b .r{font-size:11.5px;color:var(--mute);display:block;line-height:1.4}
+.lev2 .b.lvb{box-shadow:inset 0 0 0 2px var(--up)}
+.lev2 .b.unb{box-shadow:inset 0 0 0 2px var(--brand)}
+.levrows{margin:8px 0 0}
+.levrow{display:grid;grid-template-columns:1fr auto;gap:10px;padding:9px 0;border-bottom:1px solid var(--line);font-size:14px;align-items:baseline}
+.levrow:last-child{border-bottom:0}
+.levrow b{font-variant-numeric:tabular-nums;white-space:nowrap}
+canvas.levfan{width:100%;height:206px;display:block;margin:6px 0 0}
+.lvk{display:flex;gap:14px;flex-wrap:wrap;font-size:12.5px;color:var(--mute);margin:2px 0 0}
+.lvk i{display:inline-block;width:14px;height:4px;border-radius:2px;margin-right:5px;vertical-align:middle;font-style:normal}
+.levreal{font-size:13.5px;line-height:1.5}
+.levreal div{padding:8px 0;border-bottom:1px solid var(--line)}
+.levreal div:last-child{border-bottom:0}
 /* ---- 휴대폰 하단 메뉴 ---- */
 .mnav{display:none}
 @media(max-width:999px){
  .mnav{display:flex;position:fixed;left:8px;right:8px;bottom:max(8px,env(safe-area-inset-bottom));z-index:28;background:var(--card);border:1px solid var(--line);border-radius:20px;box-shadow:0 8px 26px rgba(0,0,0,.18);padding:5px}
- .mnav button{flex:1;border:0;background:none;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;font:inherit;font-size:11.5px;color:var(--mute);border-radius:15px;padding:4px 0;cursor:pointer}
+ .mnav button{flex:1;min-width:0;border:0;background:none;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;font:inherit;font-size:10.5px;color:var(--mute);border-radius:15px;padding:4px 0;cursor:pointer;white-space:nowrap;letter-spacing:-.3px}
  .mnav button i{font-style:normal;font-size:19px;line-height:1}
  .mnav button[aria-current="true"]{color:var(--brand);background:var(--chip);font-weight:700}
  body.pl-open .mnav{display:none}
@@ -177,6 +201,7 @@ input[type=range]{width:100%;accent-color:var(--brand);margin:2px 0 6px}
 <button role="tab" aria-selected="false" data-t="find">종목 찾기</button>
 <button role="tab" aria-selected="false" data-t="my">내 종목</button>
 <button role="tab" aria-selected="false" data-t="calc">물림 탈출</button>
+<button role="tab" aria-selected="false" data-t="lev">3배 비교</button>
 <button role="tab" aria-selected="false" data-t="play">놀이터</button>
 <button role="tab" aria-selected="false" data-t="score">성적표</button>
 <button role="tab" aria-selected="false" data-t="learn">배우기</button>
@@ -188,6 +213,7 @@ input[type=range]{width:100%;accent-color:var(--brand);margin:2px 0 6px}
 <div class="card" id="sigs"><h2>지금 신호가 켜진 종목</h2><p class="mute">불러오는 중…</p></div>
 <div class="card" id="near"><h2>문턱까지 온 종목</h2><p class="mute">불러오는 중…</p></div>
 <div class="card"><h2>🕳 물림 탈출 계산기</h2><p class="mute">-30%면 본전까지 <b>+42.9%</b>. 지금 내 종목은 몇 % 올라야 본전일까요?</p><button class="btn" id="goCalc">내 종목 계산해 보기</button></div>
+<div class="card"><h2>⚡ 3배는 왜 녹을까</h2><p class="mute">본주가 올라도 3배는 왜 제자리일까요? 기간·변동성을 바꿔 <b>3초</b> 만에 확인해요.</p><button class="btn" id="goLev">3배 vs 본주 계산해 보기</button></div>
 <div class="card" id="weather"><h2>시장 날씨</h2><p class="mute">불러오는 중…</p></div>
 <div class="card" id="dist"></div>
 <div class="card" id="hot" style="display:none"></div>
@@ -244,6 +270,70 @@ input[type=range]{width:100%;accent-color:var(--brand);margin:2px 0 6px}
 </div>
 </section>
 
+<section id="lev">
+<div class="card">
+<h2>⚡ 3배는 왜 녹을까</h2>
+<p class="mute">본주가 10% 오르면 3배는 30% 오를까요? <b>같은 시장</b>을 2,400번 굴려 3개월·6개월·1년 뒤를 비교해요. 조건을 눌러 바꿔 보세요.</p>
+<div class="levlab">1. 어떤 상품</div>
+<div class="calcq" id="levPair"></div>
+<div class="levlab">2. 기간</div>
+<div class="calcq" id="levTerm"></div>
+<div class="levlab">3. 변동성 <em>본주가 하루에 얼마나 흔들리나</em></div>
+<div class="calcq" id="levVol"></div>
+<div class="levlab">4. 분할매수</div>
+<div class="calcq" id="levSplit"></div>
+
+<div class="levv">
+<span class="k">본주가 이만큼은 올라야 3배가 이겨요</span>
+<b class="n" id="levBe">연 20.6%</b>
+<span class="s" id="levBeSub">변동성 30% 기준 · 중간값이 본주보다 높아지려면</span>
+</div>
+
+<div class="lev2">
+<div class="b lvb"><span class="t" id="levName">SOXL 3배</span><span class="m pos" id="levMed">926만원</span><span class="r" id="levBand">하위 10% 409 · 상위 10% 2,207</span></div>
+<div class="b unb"><span class="t" id="levUndName">SMH 본주</span><span class="m" id="levUndMed">1,028만원</span><span class="r" id="levUndBand">하위 10% · 상위 10%</span></div>
+</div>
+
+<div class="levrows">
+<div class="levrow"><span>3배가 본주보다 낮게 끝날 확률</span><b id="levLose">-</b></div>
+<div class="levrow"><span>3배가 원금보다 낮게 끝날 확률</span><b id="levLoss">-</b></div>
+<div class="levrow"><span>변동성 때문에 빠지는 몫 (연)</span><b id="levDrag">-</b></div>
+</div>
+<p class="mute" id="levSay" style="margin-top:10px">-</p>
+<canvas class="levfan" id="levFan" role="img" aria-label="3배와 본주 1,000만원의 결과 분포"></canvas>
+<div class="lvk"><span><i style="background:var(--up)"></i>3배 중간값</span><span><i style="background:var(--up);opacity:.25;height:9px"></i>&nbsp;3배 10~90%</span><span><i style="background:var(--brand)"></i>본주 중간값</span></div>
+<div><button class="btn" id="levImg">📤 결과 이미지</button><button class="btn ghost" id="levShare">📱 공유하기</button><button class="btn ghost" id="levLink">🔗 링크 복사</button></div>
+<div class="calcq" style="margin-top:8px"><a class="chip" id="levX" target="_blank" rel="noopener" style="text-decoration:none">𝕏 에 올리기</a><a class="chip" id="levTh" target="_blank" rel="noopener" style="text-decoration:none">🧵 쓰레드에 올리기</a></div>
+<details class="gl" style="margin-top:10px"><summary><b>계산 가정</b> 직접 바꿔 보기</summary>
+<p class="mute">본주 연 기대수익률(장기 평균 가정)과 운용·차입 비용이에요. 여기를 바꾸면 위 숫자가 전부 다시 계산돼요.</p>
+<div class="calcq" id="levMu"></div>
+<div class="calcq" id="levFee" style="margin-top:6px"><button class="chip" type="button" data-fee="0.015">비용 연 1.5% (기본)</button><button class="chip" type="button" data-fee="0.03">비용 연 3%</button></div>
+</details>
+<p class="mute">1,000만원을 넣었다고 보고 계산했어요. 수수료·세금은 따로 뺐어요. 참고용 시뮬레이션이고 매수·매도 권유가 아니에요.</p>
+</div>
+
+<div class="card">
+<h2>📉 실제 기록은 어땠나</h2>
+<p class="mute" id="levRealNote">불러오는 중…</p>
+<div class="levreal" id="levReal"></div>
+</div>
+
+<div class="card">
+<h2>💡 3배를 볼 때 알아 둘 것</h2>
+<p>· 3배는 <b>그날 하루</b> 움직임을 3배로 키우는 상품이에요. 1년 들고 있으면 1년 수익률의 3배가 되는 게 아니에요.<br>· 본주가 제자리로 돌아와도 3배는 돌아오지 못해요. 오르내림이 반복될수록 그만큼 까져요.<br>· 변동성이 클수록 3배가 본주를 이기려면 본주가 훨씬 더 올라야 해요. 위 맨 위 숫자가 그 문턱이에요.<br>· 나눠 사면 기대값은 조금 줄고, 결과의 흩어짐은 줄어요. 위에서 '한 번에'와 '12번'을 바꿔 보면 보여요.</p>
+</div>
+
+<div class="card">
+<h2>더 깊이 보고 싶다면</h2>
+<p class="mute">3배를 고민 중이라면 오늘 어떤 종목이 싸졌다가 돌아서는 중인지부터 보세요. 조건이 다 맞을 때만 알려 드려요.</p>
+<a class="btn" href="https://t.me/lever_stock_bot?start=web" target="_blank" rel="noopener">✈️ 텔레그램 신호 @lever_stock_bot</a>
+<div class="cta2" style="margin-top:12px">
+<a class="s" href="https://www.youtube.com/@lega_value" target="_blank" rel="noopener">▶ 유튜브<small>@lega_value</small></a>
+<a class="s" href="https://www.instagram.com/lega_value/" target="_blank" rel="noopener">📷 인스타<small>@lega_value</small></a>
+</div>
+</div>
+</section>
+
 <section id="play">
 <div class="card" id="me"></div>
 <div class="card" id="quiz"></div>
@@ -283,10 +373,12 @@ input[type=range]{width:100%;accent-color:var(--brand);margin:2px 0 6px}
 <div class="mnav" role="navigation" aria-label="빠른 메뉴">
 <button type="button" data-t="today" aria-current="true"><i>☀️</i>오늘</button>
 <button type="button" data-t="find"><i>🔎</i>종목 찾기</button>
+<button type="button" data-t="lev"><i>⚡</i>3배 비교</button>
 <button type="button" data-t="my"><i>⭐</i>내 종목</button>
 <button type="button" data-t="score"><i>📊</i>성적표</button>
 <button type="button" data-t="start"><i>✈️</i>시작하기</button>
 </div>
+<script src="lev.js"></script>
 <script>
 (function(){
 "use strict";
@@ -309,7 +401,7 @@ function tab(id){
   document.querySelectorAll("nav button").forEach(function(b){b.setAttribute("aria-selected",b.dataset.t===id?"true":"false")});
   document.querySelectorAll(".mnav button").forEach(function(b){b.setAttribute("aria-current",b.dataset.t===id?"true":"false")});
   try{if(!PL.length&&!HASHKEEP)history.replaceState(history.state,"","#"+id)}catch(e){}
-  if(id==="my")renderMy();if(id==="play")renderPlay();
+  if(id==="my")renderMy();if(id==="play")renderPlay();if(id==="lev")renderLev();
 }
 document.querySelectorAll("nav button").forEach(function(b){b.addEventListener("click",function(){tab(b.dataset.t)})});
 document.querySelectorAll(".mnav button").forEach(function(b){b.addEventListener("click",function(){tab(b.dataset.t);try{window.scrollTo({top:0,behavior:"smooth"})}catch(e){}})})
@@ -682,10 +774,144 @@ function calcCard(){
   g.font="30px sans-serif";g.fillText("텔레그램 무료 신호 @lever_stock_bot",110,1180);
   g.fillStyle="#667085";g.font="24px sans-serif";g.fillText("참고 정보예요 · 매수·매도 권유가 아니에요",80,1265);saveCanvas(cv,"levergachi-buried-"+x+".png");
 }
+/* ---- 3배 vs 본주 시뮬레이터 ---- */
+var LEV={p:0,term:1,vol:1,splits:1,mu:0.08,fee:0.015,res:null,lj:null};
+var LEVPAIRS=[{lev:"SOXL",und:"SMH",L:3},{lev:"TQQQ",und:"QQQ",L:3},{lev:"TECL",und:"XLK",L:3},{lev:"LABU",und:"IWM",L:3}];
+function levP(){return LEVPAIRS[LEV.p]}
+function levT(){return window.LevMath.TERMS[LEV.term]}
+function levV(){return window.LevMath.VOLS[LEV.vol]}
+function man(m){var w=Math.round(m*1000);return w.toLocaleString("ko-KR")+"만원"}
+function levUrl(){return location.origin+location.pathname+"#lev="+levP().lev+","+levT().k+","+levV().k+","+LEV.splits+","+Math.round(LEV.mu*100)}
+function levHash(){return "#lev="+levP().lev+","+levT().k+","+levV().k+","+LEV.splits+","+Math.round(LEV.mu*100)}
+function levPick(sel,v,attr){attr=attr||"v";document.querySelectorAll(sel+" .chip").forEach(function(c){c.setAttribute("aria-pressed",String(c.dataset[attr])===String(v)?"true":"false")})}
+function renderLevChips(){
+  if(!$("#levPair")||!window.LevMath)return;
+  $("#levPair").innerHTML=LEVPAIRS.map(function(p,i){return '<button class="chip" type="button" data-v="'+i+'">'+esc(p.lev)+"↔"+esc(p.und)+'</button>'}).join("");
+  $("#levTerm").innerHTML=window.LevMath.TERMS.map(function(t,i){return '<button class="chip" type="button" data-v="'+i+'">'+esc(t.label)+'</button>'}).join("");
+  $("#levVol").innerHTML=window.LevMath.VOLS.map(function(v,i){return '<button class="chip" type="button" data-v="'+i+'">'+esc(v.label)+" "+Math.round(v.sigma*100)+"%</button>"}).join("");
+  $("#levSplit").innerHTML=window.LevMath.SPLITS.map(function(n){return '<button class="chip" type="button" data-v="'+n+'">'+(n===1?"한 번에":n+"번")+'</button>'}).join("");
+  $("#levMu").innerHTML=[-0.10,0,0.08,0.20].map(function(m){return '<button class="chip" type="button" data-v="'+m+'">본주 연 '+(m>0?"+":"")+Math.round(m*100)+"%</button>"}).join("");
+}
+function renderLev(){
+  if(!$("#levBe")||!window.LevMath)return;
+  var M=window.LevMath,p=levP(),t=levT(),v=levV();
+  var r=M.simulate({L:p.L,muA:LEV.mu,sigma:v.sigma,days:t.days,splits:LEV.splits,fee:LEV.fee});
+  LEV.res=r;
+  var be=M.breakeven(v.sigma,p.L,LEV.fee);
+  $("#levBe").textContent="연 "+(be*100).toFixed(1)+"%";
+  $("#levBeSub").textContent="변동성 "+Math.round(v.sigma*100)+"% · 비용 연 "+Math.round(LEV.fee*1000)/10+"% 기준 · 2,400번 중 가운데 값이 본주를 앞서려면";
+  $("#levName").textContent=p.lev+" "+p.L+"배";
+  $("#levUndName").textContent=p.und+" 본주";
+  $("#levMed").textContent=man(r.lev.p50);
+  $("#levMed").className="m "+(r.lev.p50>=1?"pos":"neg");
+  $("#levUndMed").textContent=man(r.und.p50);
+  $("#levUndMed").className="m "+(r.und.p50>=1?"pos":"neg");
+  $("#levBand").textContent="하위 10% "+man(r.lev.p10)+" · 상위 10% "+man(r.lev.p90);
+  $("#levUndBand").textContent="하위 10% "+man(r.und.p10)+" · 상위 10% "+man(r.und.p90);
+  $("#levLose").textContent="약 "+Math.round(r.probLevBelow*100)+"%";
+  $("#levLoss").textContent="약 "+Math.round(r.lev.lossProb*100)+"%";
+  var dg=r.dragAnnual*100;
+  $("#levDrag").textContent=(dg>0?"-":"+")+Math.abs(dg).toFixed(1)+"%p";
+  $("#levDrag").className=dg>0?"neg":"pos";
+  var gap=r.und.p50>0?(r.lev.p50/r.und.p50-1)*100:0;
+  var head=LEV.mu<be?"가정한 본주 연 수익률 "+(LEV.mu>0?"+":"")+Math.round(LEV.mu*100)+"%는 이 문턱보다 낮아요.":"가정한 본주 연 수익률 "+(LEV.mu>0?"+":"")+Math.round(LEV.mu*100)+"%는 이 문턱을 넘어요.";
+  var gcls=gap>=0?"pos":"neg";
+  LEV.lastSay=head;
+  $("#levSay").innerHTML=esc(head)+" 그래서 "+esc(t.label)+" 뒤 "+esc(p.lev)+" 중간값은 "+man(r.lev.p50)+", "+esc(p.und)+"는 "+man(r.und.p50)+"으로 본주보다 <b class=\""+gcls+"\">"+(gap>=0?"+":"" )+gap.toFixed(1)+"%</b> "+(gap>=0?"높게 끝나요.":"낮게 끝나요.");
+  levPick("#levPair",LEV.p);levPick("#levTerm",LEV.term);levPick("#levVol",LEV.vol);levPick("#levSplit",LEV.splits);levPick("#levMu",LEV.mu);levPick("#levFee",LEV.fee,"fee");
+  var txt=levP().lev+" "+levT().label+" 중간 "+man(r.lev.p50)+" vs "+levP().und+" "+man(r.und.p50)+". 본주 연 "+(be*100).toFixed(1)+"%는 올라야 3배가 이겨요";
+  if($("#levX"))$("#levX").href="https://twitter.com/intent/tweet?text="+encodeURIComponent(txt+" (레버가치 3배 비교기)")+"&url="+encodeURIComponent(levUrl());
+  if($("#levTh"))$("#levTh").href="https://www.threads.net/intent/post?text="+encodeURIComponent(txt+" "+levUrl());
+  $("#levFan").setAttribute("aria-label",p.lev+" 3배와 "+p.und+" 본주에 1,000만원을 넣었을 때 "+t.label+" 뒤 결과 분포");
+  drawLevFan();
+  renderLevReal();
+}
+function drawLevFan(){
+  var cv=$("#levFan");if(!cv||!LEV.res||!cv.clientWidth)return;
+  var fan=LEV.res.fan,t=levT(),n=fan.idx.length,p=levP(),r=LEV.res;
+  var dpr=window.devicePixelRatio||1,w=cv.clientWidth,h=cv.clientHeight;
+  cv.width=Math.round(w*dpr);cv.height=Math.round(h*dpr);
+  var g=cv.getContext("2d");g.setTransform(dpr,0,0,dpr,0,0);
+  var cs=getComputedStyle(document.documentElement),ink=cs.getPropertyValue("--mute").trim(),up=cs.getPropertyValue("--up").trim(),br=cs.getPropertyValue("--brand").trim(),ln=cs.getPropertyValue("--line").trim();
+  var L0=52,R=6,T=10,B=18;
+  var all=fan.lev.p10.concat(fan.lev.p90,[1]);
+  var lo=Math.log(Math.max(0.03,Math.min.apply(null,all))),hi=Math.log(Math.max.apply(null,all));
+  var pad=(hi-lo)*0.10||0.05;lo-=pad;hi+=pad;
+  function X(i){return L0+(w-L0-R)*i/(n-1)}
+  function Y(v){return T+(h-T-B)*(1-(Math.log(Math.max(v,0.02))-lo)/(hi-lo))}
+  g.font="11px -apple-system,sans-serif";
+  [0.25,0.5,1,2,4,8].forEach(function(v){if(v<Math.exp(lo)||v>Math.exp(hi))return;var y=Y(v);g.strokeStyle=ln;g.lineWidth=1;g.beginPath();g.moveTo(L0,y);g.lineTo(w-R,y);g.stroke();g.fillStyle=v===1?br:ink;g.fillText(man(v),2,y+4)});
+  g.fillStyle=up;g.globalAlpha=.16;g.beginPath();
+  for(var i=0;i<n;i++)g.lineTo(X(i),Y(fan.lev.p90[i]));
+  for(i=n-1;i>=0;i--)g.lineTo(X(i),Y(fan.lev.p10[i]));
+  g.closePath();g.fill();g.globalAlpha=1;
+  g.strokeStyle=br;g.lineWidth=2;g.setLineDash([5,4]);g.beginPath();
+  for(i=0;i<n;i++){if(i)g.lineTo(X(i),Y(fan.und.p50[i]));else g.moveTo(X(i),Y(fan.und.p50[i]))}g.stroke();g.setLineDash([]);
+  g.strokeStyle=up;g.lineWidth=2.6;g.beginPath();
+  for(i=0;i<n;i++){if(i)g.lineTo(X(i),Y(fan.lev.p50[i]));else g.moveTo(X(i),Y(fan.lev.p50[i]))}g.stroke();
+  g.fillStyle=ink;g.fillText("시작",L0-2,h-4);g.fillText(t.label+" 뒤",w-R-38,h-4);
+}
+function renderLevReal(){
+  var el=$("#levReal");if(!el)return;
+  var p=levP();
+  if(!LEV.lj){el.innerHTML='<p class="mute">불러오는 중…</p>';return}
+  var row=null;LEV.lj.pairs.forEach(function(x){if(x.lev===p.lev)row=x});
+  if(!row){el.innerHTML='<p class="mute">이 쌍은 실제 기록이 아직 없어요.</p>';$("#levRealNote").textContent="";return}
+  $("#levRealNote").innerHTML="실제 종가로 본 최근 "+row.days+"거래일("+esc(row.from)+" ~ "+esc(row.to)+") 기록이에요. 날마다 "+row.L+"배로 리셋된 실제 "+esc(row.lev)+"와 그 결과를 나란히 놓았어요.";
+  el.innerHTML=
+   '<div><b>'+esc(row.lev)+' '+row.L+'배</b> <b class="'+(row.levRet>=0?"pos":"neg")+'">'+(row.levRet>0?"+":"")+row.levRet.toFixed(1)+'%</b> <span class="mute">(변동성 연 '+Math.round(row.levVol)+'%)</span></div>'+
+   '<div><b>'+esc(row.und)+' 본주</b> <b class="'+(row.undRet>=0?"pos":"neg")+'">'+(row.undRet>0?"+":"")+row.undRet.toFixed(1)+'%</b> <span class="mute">(변동성 연 '+Math.round(row.undVol)+'%)</span></div>'+
+   '<div>본주 수익률의 '+row.L+'배라면 <b>'+row.naive.toFixed(1)+'%</b> · 실제는 그보다 <b class="'+(row.gap>=0?"pos":"neg")+'">'+Math.abs(row.gap).toFixed(1)+'%p '+(row.gap>=0?"높았어요":"낮았어요")+'</b></div>';
+}
+function levCard(){
+  var r=LEV.res;if(!r||!window.LevMath)return;
+  var p=levP(),t=levT(),v=levV(),be=window.LevMath.breakeven(v.sigma,p.L,LEV.fee);
+  var a=baseCard(),cv=a[0],g=a[1];
+  g.fillStyle="#17202a";g.font="bold 54px sans-serif";g.fillText(p.lev+" "+p.L+"배 vs "+p.und+" 본주",80,225);
+  g.fillStyle="#667085";g.font="32px sans-serif";g.fillText(t.label+" · 변동성 "+Math.round(v.sigma*100)+"% · 분할 "+LEV.splits+"회 · 1,000만원",80,282);
+  g.fillStyle="#475467";g.font="bold 36px sans-serif";g.fillText("2,400번 중 가운데 결과",80,380);
+  g.fillStyle="#c2410c";g.font="bold 88px sans-serif";g.fillText(p.lev+" "+man(r.lev.p50),80,486);
+  g.fillStyle="#0f766e";g.font="bold 74px sans-serif";g.fillText(p.und+" "+man(r.und.p50),80,584);
+  g.fillStyle="#eef2f6";g.fillRect(80,640,920,300);
+  g.fillStyle="#17202a";g.font="bold 40px sans-serif";g.fillText("본주가 연 "+(be*100).toFixed(1)+"%는 올라야",110,710);
+  g.fillText("3배 가운데 값이 본주를 이겨요",110,762);
+  g.fillStyle="#667085";g.font="34px sans-serif";
+  g.fillText("3배가 본주보다 낮을 확률 "+Math.round(r.probLevBelow*100)+"%",110,836);
+  g.fillText("3배가 원금보다 낮을 확률 "+Math.round(r.lev.lossProb*100)+"%",110,886);
+  foot(g);saveCanvas(cv,"levergachi-lev-"+p.lev+".png");
+}
+function initLev(){
+  if(!$("#levPair")||!window.LevMath)return;
+  renderLevChips();
+  function bind(id,fn){var el=$(id);if(el)el.addEventListener("click",function(e){var b=e.target.closest("[data-v]");if(!b)return;fn(b.dataset.v);renderLev();ev("lev");try{if($("#lev").classList.contains("on")&&!PL.length)history.replaceState(history.state,"",levHash())}catch(x){}})}
+  bind("#levPair",function(v){LEV.p=+v});
+  bind("#levTerm",function(v){LEV.term=+v});
+  bind("#levVol",function(v){LEV.vol=+v});
+  bind("#levSplit",function(v){LEV.splits=+v});
+  bind("#levMu",function(v){LEV.mu=+v});
+  if($("#levFee"))$("#levFee").addEventListener("click",function(e){var b=e.target.closest("[data-fee]");if(!b)return;LEV.fee=+b.dataset.fee;renderLev()});
+  if($("#levImg"))$("#levImg").addEventListener("click",function(){levCard();ev("lev-img")});
+  if($("#levShare"))$("#levShare").addEventListener("click",function(){var r=LEV.res,tt=levP().lev+" "+levT().label+" 중간 "+man(r.lev.p50)+" vs "+levP().und+" "+man(r.und.p50);
+    if(navigator.share){navigator.share({title:"레버가치 3배 비교기",text:tt,url:levUrl()}).catch(function(){})}else{$("#levLink").click()}ev("lev-share")});
+  if($("#levLink"))$("#levLink").addEventListener("click",function(){var u=levUrl(),ok=false;try{if(navigator.clipboard){navigator.clipboard.writeText(u).catch(function(){});ok=true}else{document.execCommand("copy")}}catch(e){}$("#levLink").textContent=ok?"복사했어요":"길게 눌러 복사: "+u;ev("lev-link")});
+  if($("#goLev"))$("#goLev").addEventListener("click",function(){tab("lev");window.scrollTo(0,0)});
+  var h=(location.hash||"").slice(1);
+  if(h.indexOf("lev=")===0){
+    var a=h.slice(4).split(","),k;
+    for(k=0;k<LEVPAIRS.length;k++)if(LEVPAIRS[k].lev===a[0])LEV.p=k;
+    for(k=0;k<window.LevMath.TERMS.length;k++)if(window.LevMath.TERMS[k].k===a[1])LEV.term=k;
+    for(k=0;k<window.LevMath.VOLS.length;k++)if(window.LevMath.VOLS[k].k===a[2])LEV.vol=k;
+    if(window.LevMath.SPLITS.indexOf(+a[3])>=0)LEV.splits=+a[3];
+    if(a[4]!=null&&!isNaN(+a[4]))LEV.mu=Math.max(-0.9,Math.min(2,+a[4]/100));
+    HASHKEEP=true;tab("lev");HASHKEEP=false;
+  }
+  renderLev();
+}
 /* ---- 시작 ---- */
 $("#q").addEventListener("input",search);
 renderPanel();
 initCalc();
+initLev();
 get("data.json").then(function(d){D=d;renderToday();renderPerf();renderPlay();renderStale();renderDist()}).catch(function(){
   ["#weather","#sigs","#near","#perf"].forEach(function(s){$(s).innerHTML='<p class="mute">자료를 불러오지 못했어요. 잠시 뒤에 새로고침해 주세요.</p>'})});
 get("stocks.json").then(function(s){ST=s;search();renderMy();renderDist();initHash()}).catch(function(){});
@@ -695,7 +921,8 @@ get("signals.json").then(function(g){var el=$("#sigled");if(!g||!g.items)return;
   el.innerHTML='<h2>📜 신호 원장</h2><p>공개 원장 시작 '+esc(g.start)+' · 전체 '+g.n+'건 (이관 '+g.n_mig+'건 · 공개 '+(g.n-g.n_mig)+'건)</p><p class="mute">'+esc(g.about)+'</p><p><a class="btn ghost" href="signals.json" style="text-decoration:none">원장 원본(signals.json)</a>'+(g.history?'<a class="btn ghost" href="'+esc(g.history)+'" rel="noopener" style="text-decoration:none">GitHub 변경 이력</a>':'')+'</p>'}).catch(function(){});
 get("guide.json").then(function(g){GD=g;renderLearn()}).catch(function(){});
 get("glossary.json").then(function(g){GL=g;renderLearn()}).catch(function(){});
-var h0=(location.hash||"").slice(1);if(["today","find","my","calc","play","score","learn","start"].indexOf(h0)>=0)tab(h0);
+get("lev.json").then(function(d){LEV.lj=d;renderLevReal()}).catch(function(){});
+var h0=(location.hash||"").slice(1);if(["today","find","my","calc","lev","play","score","learn","start"].indexOf(h0)>=0)tab(h0);
 })();
 </script>
 </body>
