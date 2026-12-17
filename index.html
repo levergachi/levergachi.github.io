@@ -164,6 +164,20 @@ canvas.levfan{width:100%;height:224px;display:block;margin:6px 0 0}
 .levreal{font-size:13.5px;line-height:1.5}
 .levreal div{padding:8px 0;border-bottom:1px solid var(--line)}
 .levreal div:last-child{border-bottom:0}
+/* ---- 연말 양도세·손익통산 계산기 ---- */
+.taxd{display:flex;align-items:baseline;gap:6px 12px;flex-wrap:wrap;background:#b42318;color:#fff;border-radius:14px;padding:12px 15px;margin:8px 0 10px}
+@media(prefers-color-scheme:dark){.taxd{background:#7f1d1d}}
+.taxd.closed{background:#475467}
+.taxd .k{font-size:12.5px;font-weight:800;opacity:.9}
+.taxd b{font-size:30px;font-weight:800;letter-spacing:-.6px;line-height:1}
+.taxd .s{font-size:12.5px;font-weight:600;line-height:1.45;width:100%;opacity:.96}
+.taxd .c{width:100%;font-size:16px;font-weight:800;line-height:1.3;font-variant-numeric:tabular-nums}
+.calcres b.zero{color:var(--mute)}
+.warnlist{list-style:none;padding:0;margin:4px 0 0}
+.warnlist li{margin:0 0 13px;font-size:14.5px;line-height:1.62}
+.warnlist li>b{display:block;margin-bottom:2px}
+.warnlist li>span{color:var(--mute)}
+.warnlist li>span b{color:var(--ink)}
 /* ---- 휴대폰 하단 메뉴 ---- */
 .mnav{display:none}
 @media(max-width:999px){
@@ -202,6 +216,7 @@ canvas.levfan{width:100%;height:224px;display:block;margin:6px 0 0}
 <button role="tab" aria-selected="false" data-t="my">내 종목</button>
 <button role="tab" aria-selected="false" data-t="calc">물림 탈출</button>
 <button role="tab" aria-selected="false" data-t="lev">3배 비교</button>
+<button role="tab" aria-selected="false" data-t="tax">💸 양도세</button>
 <button role="tab" aria-selected="false" data-t="play">놀이터</button>
 <button role="tab" aria-selected="false" data-t="score">성적표</button>
 <button role="tab" aria-selected="false" data-t="learn">배우기</button>
@@ -212,6 +227,7 @@ canvas.levfan{width:100%;height:224px;display:block;margin:6px 0 0}
 <section id="today" class="on">
 <div class="card" id="sigs"><h2>지금 신호가 켜진 종목</h2><p class="mute">불러오는 중…</p></div>
 <div class="card" id="near"><h2>문턱까지 온 종목</h2><p class="mute">불러오는 중…</p></div>
+<div class="card"><h2>💸 연말 양도세 계산기 <span class="tag" id="todayTaxD">D-12</span></h2><p class="mute">올해 번 돈에 <b>22%</b> 세금이 붙어요. 아직 안 판 손실을 연내에 팔면 그만큼 세금이 줄어요. 내 숫자로 10초면 끝나요.</p><button class="btn" id="goTax">내 양도세 계산해 보기</button></div>
 <div class="card"><h2>🕳 물림 탈출 계산기</h2><p class="mute">-30%면 본전까지 <b>+42.9%</b>. 지금 내 종목은 몇 % 올라야 본전일까요?</p><button class="btn" id="goCalc">내 종목 계산해 보기</button></div>
 <div class="card"><h2>⚡ 3배는 왜 녹을까</h2><p class="mute">본주가 올라도 3배는 왜 제자리일까요? 기간·변동성을 바꿔 <b>3초</b> 만에 확인해요.</p><button class="btn" id="goLev">3배 vs 본주 계산해 보기</button></div>
 <div class="card" id="weather"><h2>시장 날씨</h2><p class="mute">불러오는 중…</p></div>
@@ -334,6 +350,73 @@ canvas.levfan{width:100%;height:224px;display:block;margin:6px 0 0}
 </div>
 </section>
 
+<section id="tax">
+<div class="card">
+<h2>💸 연말 양도세 · 손익통산 계산기</h2>
+<div class="taxd" id="taxd">
+<span class="k">2026년 귀속 마감</span><b id="taxDval">D-12</b>
+<span class="c" id="taxDtime">12일 11:09:15 남음</span>
+<span class="s" id="taxDsub">미국 12/29(화)장 · 한국시간 12/30 09:50까지</span>
+</div>
+<p class="mute">올해 번 돈(양도차익)에는 <b>22%</b> 세금이 붙어요. 250만원은 기본공제로 빼 주고요. 아직 안 판 손실은 세금을 1원도 줄여 주지 않아요. <b>연내에 팔아 확정</b>해야 그만큼 이익과 상계돼요.</p>
+</div>
+
+<div class="card">
+<h2>1분이면 끝나요</h2>
+<div class="levlab">1. 올해 확정 실현이익 <em>이미 판 이익만</em></div>
+<div class="calcin"><input type="number" id="taxGain" value="1000" min="0" step="10" inputmode="numeric" aria-label="올해 확정 실현이익 (만원)"><span>만원</span></div>
+<div class="calcq" id="taxGainPre"></div>
+<div class="levlab">2. 아직 안 판 손실 종목 <em>지금 평가손실</em></div>
+<div class="calcin"><input type="number" id="taxLoss" value="250" min="0" step="10" inputmode="numeric" aria-label="아직 안 판 손실 종목의 평가손실 (만원)"><span>만원</span></div>
+<div class="calcq" id="taxLossPre"></div>
+<div class="levlab">3. 다른 증권사 확정 손익 <em>공제는 합쳐서 한 번</em></div>
+<div class="calcq" id="taxMulti"></div>
+<div class="note warn" id="taxMultiNote" style="display:none"></div>
+</div>
+
+<div class="card">
+<h2>결과</h2>
+<div class="calcres"><b id="taxSaved">55만원</b><span>아끼는 세금</span></div>
+<div class="lev2">
+<div class="b"><span class="t">그대로 두면</span><span class="m neg" id="taxBefore">165만원</span><span class="r" id="taxBeforeSub"></span></div>
+<div class="b"><span class="t">연내 손실 확정하면</span><span class="m pos" id="taxAfter">110만원</span><span class="r" id="taxAfterSub"></span></div>
+</div>
+<div class="levrows">
+<div class="levrow"><span>손익통산 (이익 − 확정 손실)</span><b id="taxOffset">−250만원</b></div>
+<div class="levrow"><span>과세표준 (250만원 공제 후)</span><b id="taxBase">500만원</b></div>
+<div class="levrow"><span>세율</span><b>22%</b></div>
+<div class="levrow"><span>세금 0원이 되는 손실 확정액</span><b id="taxZeroAt">750만원</b></div>
+</div>
+<p class="mute" id="taxSay"></p>
+<div><button class="btn" id="taxImg">📤 결과 이미지</button><button class="btn ghost" id="taxShare">📱 공유하기</button><button class="btn ghost" id="taxLink">🔗 링크 복사</button></div>
+<div class="calcq" style="margin-top:8px"><a class="chip" id="taxX" target="_blank" rel="noopener" style="text-decoration:none">𝕏 에 올리기</a><a class="chip" id="taxTh" target="_blank" rel="noopener" style="text-decoration:none">🧵 쓰레드에 올리기</a></div>
+<p class="mute">계산은 참고용이에요. 신고는 2027년 5월에 직접(홈택스) 해야 하고, 세부 판단은 세무사에게 확인하세요.</p>
+</div>
+
+<div class="card">
+<h2>⚠️ 여기서 많이 틀려요</h2>
+<ul class="warnlist">
+<li><b>증권사마다 250만원씩 따로? 아니에요.</b><span>A증권 +400만, B증권 +400만이면 250만원은 <b>한 번만</b> 빠져요. 합산 800만 − 250만 = 550만 × 22% = <b>121만원</b>. 증권사별로 공제된다고 보고 세운 계획(33만 + 33만 = 66만원)보다 <b>55만원 더</b> 나와요.</span></li>
+<li><b>안 판 손실은 세금과 상관없어요.</b><span>계좌에 -30% 종목이 있어도, 팔기 전엔 세금이 안 줄어요. 연내에 팔아야 그 손실이 이익과 상계돼요.</span></li>
+<li><b>손실은 내년으로 못 넘겨요.</b><span>이익보다 큰 손실을 확정하면 남는 손실은 그냥 사라져요. 위의 '세금 0원이 되는 손실 확정액'을 넘겨서까지 팔 이유는 없어요.</span></li>
+<li><b>12/29는 체결일이 아니라 결제일 기준이에요.</b><span>미국 12/29(화)장에서 판 것까지 국내 결제가 12/31 → 2026년이에요. 12/30 이후에 팔면 2027년으로 넘어가요. 애프터마켓까지 쓰면 증권사별 마감이 9시~10시로 달라요. 앱 공지를 확인하세요.</span></li>
+<li><b>팔고 바로 다시 사도 손실은 인정돼요.</b><span>우리 세법엔 미국식 워시세일 규정이 없어요. 다만 다시 사면 새 단가가 되니, 세금이 없어지는 게 아니라 <b>다음으로 미뤄지는</b> 거예요.</span></li>
+<li><b>원화 환산은 결제일 환율로 해요.</b><span>그래서 지금 계산과 신고 때 숫자가 조금 달라질 수 있어요.</span></li>
+</ul>
+</div>
+
+<div class="card">
+<h2>더 보기</h2>
+<p class="mute">세금을 줄이는 것보다, 애초에 물리지 않는 게 먼저예요.</p>
+<a class="btn" href="https://t.me/lever_stock_bot?start=web" target="_blank" rel="noopener">✈️ 텔레그램 신호 @lever_stock_bot</a>
+<div class="cta2" style="margin-top:12px">
+<a class="s" href="#lev" id="taxToLev">⚡ 3배 비교기<small>본주 vs 3배</small></a>
+<a class="s" href="https://www.youtube.com/@lega_value" target="_blank" rel="noopener">▶ 유튜브<small>@lega_value</small></a>
+</div>
+<div class="snsrow" style="margin-top:10px"><a class="ig" href="https://www.instagram.com/lega_value/" target="_blank" rel="noopener">📷 인스타 @lega_value</a><a href="https://www.threads.com/@lega_value" target="_blank" rel="noopener">🧵 쓰레드</a></div>
+</div>
+</section>
+
 <section id="play">
 <div class="card" id="me"></div>
 <div class="card" id="quiz"></div>
@@ -373,12 +456,14 @@ canvas.levfan{width:100%;height:224px;display:block;margin:6px 0 0}
 <div class="mnav" role="navigation" aria-label="빠른 메뉴">
 <button type="button" data-t="today" aria-current="true"><i>☀️</i>오늘</button>
 <button type="button" data-t="find"><i>🔎</i>종목 찾기</button>
+<button type="button" data-t="tax"><i>💸</i>양도세</button>
 <button type="button" data-t="lev"><i>⚡</i>3배 비교</button>
 <button type="button" data-t="my"><i>⭐</i>내 종목</button>
 <button type="button" data-t="score"><i>📊</i>성적표</button>
 <button type="button" data-t="start"><i>✈️</i>시작하기</button>
 </div>
 <script src="lev.js"></script>
+<script src="tax.js"></script>
 <script>
 (function(){
 "use strict";
@@ -401,7 +486,7 @@ function tab(id){
   document.querySelectorAll("nav button").forEach(function(b){b.setAttribute("aria-selected",b.dataset.t===id?"true":"false")});
   document.querySelectorAll(".mnav button").forEach(function(b){b.setAttribute("aria-current",b.dataset.t===id?"true":"false")});
   try{if(!PL.length&&!HASHKEEP)history.replaceState(history.state,"","#"+id)}catch(e){}
-  if(id==="my")renderMy();if(id==="play")renderPlay();if(id==="lev")renderLev();
+  if(id==="my")renderMy();if(id==="play")renderPlay();if(id==="lev")renderLev();if(id==="tax")renderTax();
 }
 document.querySelectorAll("nav button").forEach(function(b){b.addEventListener("click",function(){tab(b.dataset.t)})});
 document.querySelectorAll(".mnav button").forEach(function(b){b.addEventListener("click",function(){tab(b.dataset.t);try{window.scrollTo({top:0,behavior:"smooth"})}catch(e){}})})
@@ -907,11 +992,131 @@ function initLev(){
   }
   renderLev();
 }
+/* ---- 연말 양도세·손익통산 계산기 ---- */
+var TAX={gain:1000,loss:250,multi:false,res:null,timer:0};
+var TAXG=[0,250,500,1000,2000],TAXL=[0,100,250,500,1000];
+function taxMan(m){var v=Math.round(m*10)/10;return v.toLocaleString("ko-KR")+"만원"}
+function taxShort(m){var v=Math.round(m*10)/10;return v.toLocaleString("ko-KR")+"만"}
+function taxWonTxt(w){w=Math.round(w);if(!w)return "0원";if(w>=10000){var m=w/10000;return (Math.abs(m-Math.round(m))<1e-9?Math.round(m):Math.round(m*10)/10).toLocaleString("ko-KR")+"만원"}return w.toLocaleString("ko-KR")+"원"}
+function taxHash(){return "#tax="+TAX.gain+","+TAX.loss+","+(TAX.multi?1:0)}
+function taxUrl(){return location.origin+location.pathname+taxHash()}
+function renderTaxChips(){
+  if(!$("#taxGainPre"))return;
+  function chips(list,attr){return list.map(function(v){return '<button class="chip" type="button" data-'+attr+'="'+v+'" aria-pressed="false">'+(v?v.toLocaleString("ko-KR")+"만":"0")+'</button>'}).join("")}
+  $("#taxGainPre").innerHTML=chips(TAXG,"g");
+  $("#taxLossPre").innerHTML=chips(TAXL,"l");
+  $("#taxMulti").innerHTML='<button class="chip" type="button" data-m="0" aria-pressed="true">한 증권사만</button><button class="chip" type="button" data-m="1" aria-pressed="false">여러 증권사 합산</button>';
+}
+function renderTax(){
+  if(!$("#taxSaved")||!window.TaxMath)return;
+  var M=window.TaxMath,r=M.compute({gain:TAX.gain,loss:TAX.loss,multiBroker:TAX.multi});
+  TAX.res=r;
+  if(document.activeElement!==$("#taxGain"))$("#taxGain").value=TAX.gain;
+  if(document.activeElement!==$("#taxLoss"))$("#taxLoss").value=TAX.loss;
+  document.querySelectorAll("#taxGainPre .chip").forEach(function(c){c.setAttribute("aria-pressed",+c.dataset.g===TAX.gain?"true":"false")});
+  document.querySelectorAll("#taxLossPre .chip").forEach(function(c){c.setAttribute("aria-pressed",+c.dataset.l===TAX.loss?"true":"false")});
+  document.querySelectorAll("#taxMulti .chip").forEach(function(c){c.setAttribute("aria-pressed",(c.dataset.m==="1")===TAX.multi?"true":"false")});
+  var sv=$("#taxSaved");
+  sv.textContent=r.savedWon>0?taxWonTxt(r.savedWon):"0원";
+  sv.className=r.savedWon>0?"":"zero";
+  $("#taxBefore").textContent=taxWonTxt(r.taxBeforeWon);
+  $("#taxAfter").textContent=taxWonTxt(r.taxAfterWon);
+  $("#taxBeforeSub").textContent="과세표준 "+taxShort(r.taxableBeforeMan)+" × 22%";
+  $("#taxAfterSub").textContent="과세표준 "+taxShort(r.taxableAfterMan)+" × 22%";
+  $("#taxOffset").textContent=r.offsetMan>0?"−"+taxMan(r.offsetMan):"0원";
+  $("#taxBase").textContent=taxMan(r.taxableAfterMan);
+  $("#taxZeroAt").textContent=r.zeroAtLossMan>0?taxMan(r.zeroAtLossMan):"0원";
+  var say;
+  if(r.mode==="no-tax"){
+    say="이익이 기본공제 250만원 이하라 지금 낼 세금은 0원이에요. 손실을 확정해도 줄 세금이 없고, 남는 손실은 내년으로 넘어가지 않아요.";
+  }else if(r.mode==="nothing-to-save"){
+    say="아직 확정한 손실이 없어요. 정리할 종목이 있다면 연내에 팔아 두는 만큼 세금이 줄어요. 확정 손실 100만원당 22만원이에요.";
+  }else if(r.mode==="full"){
+    say="이익 "+taxMan(r.gainMan)+" − 손실 "+taxMan(r.offsetMan)+" = "+taxMan(r.netAfterMan)+", 여기서 250만원을 빼면 "+taxMan(r.taxableAfterMan)+"에 22% → "+taxWonTxt(r.taxAfterWon)+". 손실 "+taxMan(r.offsetMan)+"을 연내에 확정하면 세금이 "+taxWonTxt(r.savedWon)+" 줄어요.";
+  }else{
+    say="손실이 이익보다 커서 세금은 0원이에요. 대신 넘는 "+taxMan(r.wastedLossMan)+"은 내년으로 못 넘겨요. 세금만 보면 "+taxMan(r.zeroAtLossMan)+"까지 팔면 충분해요.";
+  }
+  $("#taxSay").textContent=say;
+  var mn=$("#taxMultiNote");
+  if(mn){
+    if(TAX.multi){
+      var e=M.brokerExample(400,400);
+      mn.style.display="block";
+      mn.innerHTML="<b>합산 모드예요. ①에 모든 증권사 이익을 더해서 넣으세요.</b><br>250만원 공제는 증권사마다 따로가 아니라 <b>합쳐서 한 번</b>이에요. A증권 +400만, B증권 +400만이면 합산 800만 − 250만 = 550만 × 22% = <b>"+taxWonTxt(e.combinedTaxMan*10000)+"</b>. 증권사별로 공제된다고 보고 세운 계획("+taxWonTxt(e.splitTaxMan*10000)+")보다 <b>"+taxWonTxt(e.extraMan*10000)+" 더</b> 나와요.";
+    }else{mn.style.display="none";mn.innerHTML=""}
+  }
+  var txt="올해 이익 "+taxMan(r.gainMan)+", 손실 "+taxMan(r.lossMan)+" 확정하면 세금 "+taxWonTxt(r.taxBeforeWon)+" → "+taxWonTxt(r.taxAfterWon)+" ("+taxWonTxt(r.savedWon)+" 절세). 12/29까지";
+  if($("#taxX"))$("#taxX").href="https://twitter.com/intent/tweet?text="+encodeURIComponent(txt+" (레버가치 연말 양도세 계산기)")+"&url="+encodeURIComponent(taxUrl());
+  if($("#taxTh"))$("#taxTh").href="https://www.threads.net/intent/post?text="+encodeURIComponent(txt+" "+taxUrl());
+  var sec=$("#tax");
+  if(sec&&sec.classList.contains("on")){try{history.replaceState(history.state,"",taxHash())}catch(e){}}
+}
+function renderTaxDday(){
+  if(!window.TaxMath)return;
+  var r=window.TaxMath.remain();
+  var d=$("#todayTaxD");if(d)d.textContent=r.closed?"마감":"D-"+r.days;
+  var v=$("#taxDval");if(!v)return;
+  v.textContent=r.label;
+  var box=$("#taxd");if(box)box.className="taxd"+(r.closed?" closed":"");
+  var c=$("#taxDtime");if(c)c.textContent=r.closed?"마감이 지났어요":window.TaxMath.remainText(r)+" 남음";
+  $("#taxDsub").textContent=r.closed
+    ? "지금 파는 건 2027년 귀속이 돼요. 신고는 2027년 5월이에요."
+    : "미국 12/29(화)장 · 한국시간 12/30 09:50까지";
+}
+function taxCard(){
+  var r=TAX.res;if(!r)return;
+  var d=window.TaxMath.remain();
+  var a=baseCard(),cv=a[0],g=a[1];
+  g.fillStyle="#17202a";g.font="bold 60px sans-serif";g.fillText("연말 양도세 계산",80,235);
+  g.fillStyle="#667085";g.font="32px sans-serif";g.fillText("2026년 귀속 · 미국 12/29(화) 마감 "+(d.closed?"지남":"· "+d.label),80,298);
+  g.fillStyle="#475467";g.font="bold 40px sans-serif";g.fillText("그대로 두면 세금",80,415);
+  g.fillStyle="#1d4ed8";g.font="bold 104px sans-serif";g.fillText(taxWonTxt(r.taxBeforeWon),80,535);
+  g.fillStyle="#475467";g.font="bold 40px sans-serif";g.fillText("연내에 손실 "+taxMan(r.offsetMan)+" 확정하면",80,630);
+  g.fillStyle="#0f766e";g.font="bold 104px sans-serif";g.fillText(taxWonTxt(r.taxAfterWon),80,745);
+  g.fillStyle="#eef2f6";g.fillRect(80,795,920,255);
+  g.fillStyle="#17202a";g.font="bold 46px sans-serif";g.fillText("아끼는 세금 "+taxWonTxt(r.savedWon),110,880);
+  g.fillStyle="#667085";g.font="32px sans-serif";g.fillText("이익 "+taxMan(r.gainMan)+" − 손실 "+taxMan(r.offsetMan)+" − 공제 250만원",110,940);
+  g.fillText("× 22% (소득세 20% + 지방세 2%)",110,988);
+  g.fillStyle="#0f766e";g.fillRect(80,1090,920,120);
+  g.fillStyle="#fff";g.font="bold 36px sans-serif";g.fillText("12/29까지 · levergachi.github.io 양도세 계산기",110,1165);
+  foot(g);saveCanvas(cv,"levergachi-tax-"+Math.round(r.gainMan)+"-"+Math.round(r.lossMan)+".png");
+}
+function initTax(){
+  if(!$("#taxGain")||!window.TaxMath)return;
+  renderTaxChips();
+  function bindNum(sel,key){var el=$(sel);if(!el)return;
+    el.addEventListener("input",function(){var raw=String(this.value).replace(/[^0-9.]/g,"");var v=raw===""?0:parseFloat(raw);
+      TAX[key]=isFinite(v)?Math.min(1000000,Math.max(0,Math.round(v*100)/100)):0;renderTax()});
+    el.addEventListener("blur",function(){renderTax()})}
+  bindNum("#taxGain","gain");bindNum("#taxLoss","loss");
+  $("#taxGainPre").addEventListener("click",function(e){var b=e.target.closest("[data-g]");if(!b)return;TAX.gain=+b.dataset.g;renderTax();ev("tax-preset")});
+  $("#taxLossPre").addEventListener("click",function(e){var b=e.target.closest("[data-l]");if(!b)return;TAX.loss=+b.dataset.l;renderTax();ev("tax-preset")});
+  $("#taxMulti").addEventListener("click",function(e){var b=e.target.closest("[data-m]");if(!b)return;TAX.multi=b.dataset.m==="1";renderTax();ev("tax-multi")});
+  if($("#taxImg"))$("#taxImg").addEventListener("click",function(){taxCard();ev("tax-img")});
+  if($("#taxShare"))$("#taxShare").addEventListener("click",function(){var r=TAX.res;if(!r)return;
+    var t="올해 이익 "+taxMan(r.gainMan)+" · 손실 "+taxMan(r.lossMan)+" 확정 → 세금 "+taxWonTxt(r.taxAfterWon)+" (절세 "+taxWonTxt(r.savedWon)+")";
+    if(navigator.share){navigator.share({title:"레버가치 연말 양도세 계산기",text:t,url:taxUrl()}).catch(function(){})}else{$("#taxLink").click()}ev("tax-share")});
+  if($("#taxLink"))$("#taxLink").addEventListener("click",function(){var u=taxUrl(),ok=false;try{if(navigator.clipboard){navigator.clipboard.writeText(u).catch(function(){});ok=true}else{document.execCommand("copy")}}catch(e){}$("#taxLink").textContent=ok?"복사했어요":"길게 눌러 복사: "+u;ev("tax-link")});
+  if($("#goTax"))$("#goTax").addEventListener("click",function(){tab("tax");window.scrollTo(0,0)});
+  if($("#taxToLev"))$("#taxToLev").addEventListener("click",function(e){e.preventDefault();tab("lev");window.scrollTo(0,0)});
+  var h=(location.hash||"").slice(1);
+  if(h.indexOf("tax=")===0){
+    var a=h.slice(4).split(","),g=parseFloat(a[0]),l=parseFloat(a[1]);
+    if(isFinite(g))TAX.gain=Math.min(1000000,Math.max(0,g));
+    if(isFinite(l))TAX.loss=Math.min(1000000,Math.max(0,l));
+    TAX.multi=a[2]==="1";
+    HASHKEEP=true;tab("tax");HASHKEEP=false;
+  }
+  renderTax();renderTaxDday();
+  if(TAX.timer)clearInterval(TAX.timer);
+  TAX.timer=setInterval(renderTaxDday,1000);
+}
 /* ---- 시작 ---- */
 $("#q").addEventListener("input",search);
 renderPanel();
 initCalc();
 initLev();
+initTax();
 get("data.json").then(function(d){D=d;renderToday();renderPerf();renderPlay();renderStale();renderDist()}).catch(function(){
   ["#weather","#sigs","#near","#perf"].forEach(function(s){$(s).innerHTML='<p class="mute">자료를 불러오지 못했어요. 잠시 뒤에 새로고침해 주세요.</p>'})});
 get("stocks.json").then(function(s){ST=s;search();renderMy();renderDist();initHash()}).catch(function(){});
@@ -922,7 +1127,7 @@ get("signals.json").then(function(g){var el=$("#sigled");if(!g||!g.items)return;
 get("guide.json").then(function(g){GD=g;renderLearn()}).catch(function(){});
 get("glossary.json").then(function(g){GL=g;renderLearn()}).catch(function(){});
 get("lev.json").then(function(d){LEV.lj=d;renderLevReal()}).catch(function(){});
-var h0=(location.hash||"").slice(1);if(["today","find","my","calc","lev","play","score","learn","start"].indexOf(h0)>=0)tab(h0);
+var h0=(location.hash||"").slice(1);if(["today","find","my","calc","lev","tax","play","score","learn","start"].indexOf(h0)>=0)tab(h0);
 })();
 </script>
 </body>
