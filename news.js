@@ -80,7 +80,7 @@
     meta.textContent = txt;
     var anchor = document.getElementById('wbChg') || document.getElementById('sigs') || document.getElementById('brief');
     var host = document.getElementById('today'); if (!host) return;
-    if (anchor && anchor.parentNode === host) host.insertBefore(card, anchor.nextSibling); else host.appendChild(card);
+    var __slot = document.getElementById('slotNews'); if (__slot) { __slot.replaceChildren(card); } else if (anchor && anchor.parentNode === host) host.insertBefore(card, anchor.nextSibling); else host.appendChild(card);
     render();
   }
   function start() {

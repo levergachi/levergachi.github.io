@@ -112,7 +112,7 @@
     });
     var host = document.getElementById('today'), anchor = document.getElementById('wbChg') || document.getElementById('sigs') || document.getElementById('brief');
     if (!host) return;
-    if (anchor && anchor.parentNode === host) host.insertBefore(card, anchor.nextSibling); else host.appendChild(card);
+    var __slot = document.getElementById('slotHeat'); if (__slot) { __slot.replaceChildren(card); } else if (anchor && anchor.parentNode === host) host.insertBefore(card, anchor.nextSibling); else host.appendChild(card);
     var tm = 0; window.addEventListener('resize', function () { clearTimeout(tm); tm = setTimeout(draw, 150); });
     sync();
   }
@@ -121,7 +121,7 @@
     if (!document.getElementById('today')) return;
     fetch('heat.json?t=' + Math.floor(Date.now() / 600000), { cache: 'no-cache' }).then(function (r) { if (!r.ok) throw 0; return r.json(); }).then(function (j) {
       if (!j || !Array.isArray(j.us) || !Array.isArray(j.kr) || !(j.us.length + j.kr.length)) return;
-      var ok = function (a) { return a.filter(function (r) { return r && r.length >= 6 && r[3] > 0 && isFinite(r[4]) && isFinite(r[5]); }); };
+      var ok = function (a) { return a.filter(function (r) { return r && r.length >= 6 && r[3] > 0 && isFinite(r[4]) && r[4] > 0 && isFinite(r[5]) && r[5] > 0; }); };
       j.us = ok(j.us); j.kr = ok(j.kr); DATA = j; if (!j.us.length) mkt = 'kr';
       build();
       fetch('stocks.json?t=' + Math.floor(Date.now() / 600000)).then(function (r) { return r.json(); }).then(function (s) { stocksSet = {}; (s.items || []).forEach(function (i) { stocksSet[i.t] = 1; }); }).catch(function () {});

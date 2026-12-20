@@ -17,18 +17,18 @@
   function btn(txt, a, pri) { if (!a) return null; var b = el('a', pri ? 'pri' : '', txt); b.href = a.href; b.target = '_blank'; b.rel = 'noopener'; return b; }
   function build() {
     var sec = document.getElementById('start'); if (!sec || document.getElementById('wbJoin')) return !!document.getElementById('wbJoin');
-    var ok = findLink(/오픈채팅/, 'open.kakao.com') || findLink(/오픈채팅/), tg = findLink(/텔레그램/, 't.me') || findLink(/텔레그램/);
+    var L = (window.LG && LG.links) || {}, ok = { href: L.kakao || 'https://open.kakao.com/o/gq92qKDi' }, tg = { href: L.telegram || 'https://t.me/lever_stock_bot?start=web' };
     if (!ok && !tg) return false;
     css(); var c = el('div', 'card'); c.id = 'wbJoin';
     c.appendChild(el('h2', null, '🚀 3단계로 시작해요'));
     c.appendChild(el('div', 'sub', '처음이어도 순서대로 따라 하면 돼요. 신호는 드물게 오고, 조건이 맞았다는 알림일 뿐 매수 권유가 아니에요.'));
     var ol = el('ol');
     function step(t, d, btns) { var li = el('li'), b = el('div'); b.appendChild(el('div', 't', t)); b.appendChild(el('div', 'd', d)); if (btns && btns.length) { var w = el('div', 'bt'); btns.forEach(function (x) { if (x) w.appendChild(x); }); if (w.children.length) b.appendChild(w); } li.appendChild(b); ol.appendChild(li); }
-    step('카카오톡 오픈채팅 \'레버가치\'에서 가입 암호 받기', '가입에는 암호가 필요해요. 카카오톡 오픈채팅에서 받을 수 있어요. 가입은 무료예요.', [btn('💬 오픈채팅 열기', ok, true)]);
+    step('입장 힌트 확인하기', '입장 힌트는 레버리지예요. 가입 방법이 궁금하면 무료 오픈채팅에서 확인해 주세요. 가입은 무료예요.', [btn('💬 오픈채팅 열기', ok, true)]);
     step('텔레그램 봇 열기', '텔레그램이 처음이면 앱부터 설치해 주세요. 이미 쓰고 있다면 아래 버튼으로 바로 열려요.', [btn('✈️ 텔레그램 봇 열기', tg, true), (function () { var a = el('a', null, '텔레그램 앱 받기'); a.href = 'https://telegram.org/apps'; a.target = '_blank'; a.rel = 'noopener'; return a; })()]);
-    step('받은 암호를 봇 대화창에 그대로 보내기', '그다음부터 신호가 뜨면 텔레그램으로 알려 드려요. 종목 이름만 보내 보면 쉬운 카드로 답해요.', []);
+    step('봇 대화창에서 안내대로 입장하기', '그다음부터 신호가 뜨면 텔레그램으로 알려 드려요. 종목 이름만 보내 보면 쉬운 카드로 답해요.', []);
     c.appendChild(ol);
-    [['암호는 어디서 받나요?', '카카오톡 오픈채팅 \'레버가치\'에서 받을 수 있어요. 받은 암호는 텔레그램 봇 대화창에 그대로 보내면 돼요.'],
+    [['입장 힌트는 무엇인가요?', '입장 힌트는 레버리지예요. 더 궁금한 점은 무료 카카오톡 오픈채팅에서 물어봐 주세요.'],
      ['신호가 자주 오나요?', '아니요, 드물어요. 조건이 다 맞을 때만 보내요. 오지 않는 날이 더 많을 수 있어요.'],
      ['알림 소리가 안 나요', '텔레그램 앱의 알림 설정에서 봇 대화의 알림이 켜져 있는지 확인해 주세요.']].forEach(function (q) {
       var d = el('details'); d.appendChild(el('summary', null, q[0])); d.appendChild(el('p', null, q[1])); c.appendChild(d);

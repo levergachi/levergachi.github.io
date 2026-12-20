@@ -301,4 +301,5 @@ def main():
     print('wrote', len(out), ok)
     if not any(ok.values()): sys.exit(1)
 
-main()
+if __name__ == "__main__":
+    main()

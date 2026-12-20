@@ -11,8 +11,10 @@ import math
 import os
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
+# AMDL은 AMD 2배(GraniteShares) — 예전 AMZN 대응은 오류였다.
+# LABU는 바이오(S&P Biotech Select) 3배라 IWM(소형주)과 비교하지 않는다. XBI 자료가 생기면 ("LABU","XBI",3)으로 넣는다.
 PAIRS = [("SOXL", "SMH", 3), ("TQQQ", "QQQ", 3), ("TECL", "XLK", 3),
-         ("LABU", "IWM", 3), ("TSLL", "TSLA", 2), ("AMDL", "AMZN", 2)]
+         ("TSLL", "TSLA", 2), ("AMDL", "AMD", 2)]
 WINDOW = 100
 
 
@@ -36,9 +38,16 @@ def main():
         if not a or not b:
             print(f"  건너뜀(자료 없음): {lev}/{und}")
             continue
-        n = min(WINDOW, len(a["p"]) - 1, len(b["p"]) - 1)
-        pa, pb = a["p"][-(n + 1):], b["p"][-(n + 1):]
-        da = a["d"][-(n + 1):]
+        # 두 종목의 공통 거래일만, 양수 종가만, 날짜 오름차순·중복 없이 (최소 3개, 최대 WINDOW+1개 가격)
+        pa_map = {d: p for d, p in zip(a["d"], a["p"]) if isinstance(p, (int, float)) and p > 0}
+        pb_map = {d: p for d, p in zip(b["d"], b["p"]) if isinstance(p, (int, float)) and p > 0}
+        common = sorted(set(pa_map) & set(pb_map))[-(WINDOW + 1):]
+        if len(common) < 3:
+            print(f"  건너뜀(공통 거래일 부족): {lev}/{und}")
+            continue
+        da = common
+        pa, pb = [pa_map[d] for d in da], [pb_map[d] for d in da]
+        n = len(da) - 1
         lr, lv = stats(pa)
         ur, uv = stats(pb)
         row = {
@@ -50,7 +59,7 @@ def main():
             "levVol": round(lv * 100, 1), "undVol": round(uv * 100, 1),
         }
         out["pairs"].append(row)
-        out["as_of"] = row["to"]
+        out["as_of"] = max(out["as_of"] or row["to"], row["to"])
         print(f"  {lev}/{und}: {row['from']}~{row['to']}  {lev} {row['levRet']:+.1f}% vs {und} {row['undRet']:+.1f}%"
               f" (본주×{L} {row['naive']:+.1f}% → {row['gap']:+.1f}%p)  변동성 {row['levVol']:.0f}%/ {row['undVol']:.0f}%")
     out["note"] = "실제 종가 기준 최근 100거래일 기록. 과거 결과이며 미래 수익률을 보장하지 않아요."

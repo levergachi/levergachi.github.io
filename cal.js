@@ -37,11 +37,11 @@
     }
     c.appendChild(el('div', 'ft', (j.note || '') + ' 결과 해석이나 예측은 하지 않고, 날짜만 알려 드려요. (확인일 ' + (j.updated || '') + ')'));
     var anchor = document.getElementById('wbNews') || document.getElementById('wbHeat') || document.getElementById('sigs');
-    if (anchor && anchor.parentNode === host) host.insertBefore(c, anchor.nextSibling); else host.appendChild(c);
+    var __slot = document.getElementById('slotCal'); if (__slot) { __slot.replaceChildren(c); } else if (anchor && anchor.parentNode === host) host.insertBefore(c, anchor.nextSibling); else host.appendChild(c);
   }
   function start() {
     if (!document.getElementById('today')) return;
-    fetch('calendar.json?t=' + Math.floor(Date.now() / 3600000), { cache: 'no-cache' }).then(function (r) { if (!r.ok) throw 0; return r.json(); }).then(function (j) { if (j && Array.isArray(j.events)) setTimeout(function () { build(j); }, 400); }).catch(function () {});
+    fetch('calendar.json?t=' + Math.floor(Date.now() / 3600000), { cache: 'no-cache' }).then(function (r) { if (!r.ok) throw 0; return r.json(); }).then(function (j) { if (j && Array.isArray(j.events)) build(j); }).catch(function () {});
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
 })();

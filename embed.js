@@ -1,16 +1,16 @@
-/* 레버가치 · 개미시티 입구 (embed.js v1)
+/* 레버가치 · 개미시티 입구 (embed.js v2 · 2026-12-20: 게임 전용으로 축소)
    - 헤더 링크줄(텔레그램 봇 옆)에 「🎮 개미시티」 버튼을 달고, 누르면 게임을 분할/전체화면으로 연다.
    - PC(>=900px): 오른쪽 분할 (1/3 · 1/2 선택) / 폰: 전체화면 기본
    - 최대화(⛶)·닫기(✕). 닫으면 게임 연결을 끊는다. 게임은 누를 때만 불러온다. */
 (function () {
   'use strict';
-  if (window.__wbEmbed) return; window.__wbEmbed = 1;
-  var GAME = 'https://levergachi.github.io/min/room3d.html?embed=1';
-  var KEY = 'wb_split', BP = 900;
+  if (window.__wbEmbed && window.__wbEmbed.open) return;
+  var GAME = 'https://levergachi.github.io/min/room3d.html?embed=1&go=1';
+  var KEY = 'wb_split', BP = 1000;
   var panel, frame, openBtn, state = { open: false, full: false, ratio: 0.5, sheet: false, vr: 0.55 };
   var KEYV = 'wb_vr', dragging = false, raf = 0;
   function ls(k, v) { try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch (e) {} return null; }
-  function count(n) { try { if (window.goatcounter && goatcounter.count) goatcounter.count({ path: 'event/' + n, title: n, event: true }); } catch (e) {} }
+  function count(n) { try { if (window.LG && LG.track) LG.track(n === 'wb-open' ? 'city_click' : 'city_return', { once: false }); } catch (e) {} }
   function isWide() { return window.innerWidth >= BP; }
 
   var css = [
@@ -130,7 +130,7 @@
   function close() {
     state.open = false; state.full = false;
     if (document.fullscreenElement && document.exitFullscreen) { try { document.exitFullscreen(); } catch (e) {} }
-    if (frame) { frame.removeAttribute('src'); frame.src = 'about:blank'; frame.parentNode.removeChild(frame); frame = null; }
+    clearTimeout(readyT); if (frame) { frame.removeAttribute('src'); frame.src = 'about:blank'; frame.parentNode.removeChild(frame); frame = null; } var ww = panel && panel.querySelector('.wbwait'); if (ww) ww.remove();
     apply(); try { openBtn && openBtn.focus(); } catch (e) {}
   }
   function toggleFull() {
@@ -150,32 +150,23 @@
   });
   window.addEventListener('resize', function () { if (panel && state.open) apply(); });
 
-  function init() {
-    var links = document.querySelector('.links'); if (!links) return;
-    var a = document.createElement('a'); a.className = 'lk'; a.id = 'wbOpen'; a.textContent = '🎮 개미시티';
-    a.href = 'https://levergachi.github.io/min/room3d.html'; a.target = '_blank'; a.rel = 'noopener';
-    a.addEventListener('click', function (e) { e.preventDefault(); open(); });
-    var tg = [].filter.call(links.querySelectorAll('a'), function (x) { return /텔레그램/.test(x.textContent); })[0];
-    if (tg && tg.nextSibling) links.insertBefore(a, tg.nextSibling); else links.appendChild(a);
-    openBtn = a;
-    if (/[?&]game=1\b/.test(location.search)) open();
+  /* 앱(lg/app.js)이 #wbOpen 클릭 때 불러와 open()을 부른다. 자동 삽입·동적 로더는 없앴다. */
+  var readyT = 0;
+  window.addEventListener('message', function (ev) {
+    if (!frame || ev.source !== frame.contentWindow) return;
+    if (ev.origin !== 'https://levergachi.github.io' && ev.origin !== location.origin) return;
+    var d = ev.data; if (d && (d === 'wb:ready' || d.type === 'wb:ready')) { clearTimeout(readyT); var w = panel && panel.querySelector('.wbwait'); if (w) w.remove(); }
+  });
+  function waitReady() {
+    clearTimeout(readyT);
+    readyT = setTimeout(function () {
+      if (!panel || !state.open || panel.querySelector('.wbwait')) return;
+      var w = document.createElement('div'); w.className = 'wbwait';
+      w.innerHTML = '<p>개미시티를 불러오는 중이에요.</p><button type="button" data-a="wait">기다리기</button><a href="' + GAME.replace('embed=1&', '') + '">게임 직접 열기</a><button type="button" data-a="close">닫기</button>';
+      w.addEventListener('click', function (e) { var a = e.target.getAttribute('data-a'); if (a === 'wait') { w.remove(); waitReady(); } else if (a === 'close') close(); });
+      panel.appendChild(w);
+    }, 8000);
   }
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
-  try { var ms = document.createElement('style'); ms.id = 'wbm'; ms.textContent = '@media (max-width:640px){header{padding-top:10px!important}header .who{font-size:12px}header .sub,header .gl{display:none!important}header h1{font-size:19px!important;margin:4px 0!important}header .links{flex-wrap:nowrap!important;overflow-x:auto;gap:6px!important;padding-bottom:4px;-webkit-overflow-scrolling:touch;scrollbar-width:none}header .links::-webkit-scrollbar{display:none}header .links a{flex:0 0 auto;padding:6px 10px!important;font-size:13px!important;white-space:nowrap}#today.on{display:flex;flex-direction:column}#today>#brief{order:-4}#today>#sigs{order:-3}#today>#wbChg{order:-2}}'; document.head.appendChild(ms); } catch (e) {}
-  try { var hj = document.createElement('script'); hj.src = 'hub.js?v=2'; hj.defer = true; document.head.appendChild(hj); } catch (e) {}
-  try { var ht = document.createElement('script'); ht.src = 'heat.js?v=1'; ht.defer = true; document.head.appendChild(ht); } catch (e) {}
-  try { var xj = document.createElement('script'); xj.src = 'perfx.js?v=1'; xj.defer = true; document.head.appendChild(xj); } catch (e) {}
-  try { var cj = document.createElement('script'); cj.src = 'cal.js?v=1'; cj.defer = true; document.head.appendChild(cj); } catch (e) {}
-  try { var jj = document.createElement('script'); jj.src = 'join.js?v=1'; jj.defer = true; document.head.appendChild(jj); } catch (e) {}
-  try {
-    var hd = document.head, mk = function (tag, attrs) { var e = document.createElement(tag); for (var k in attrs) e.setAttribute(k, attrs[k]); hd.appendChild(e); };
-    if (!document.querySelector('link[rel="manifest"]')) mk('link', { rel: 'manifest', href: 'app.webmanifest' });
-    if (!document.querySelector('link[rel="apple-touch-icon"]')) mk('link', { rel: 'apple-touch-icon', href: 'lgp-apple-touch-icon.png' });
-    if (!document.querySelector('meta[name="theme-color"]')) mk('meta', { name: 'theme-color', content: '#0f766e' });
-    mk('meta', { name: 'apple-mobile-web-app-capable', content: 'yes' }); mk('meta', { name: 'apple-mobile-web-app-title', content: '레버가치' });
-    window.addEventListener('beforeinstallprompt', function (e) { e.preventDefault(); window.__wbInstall = e; try { window.dispatchEvent(new Event('wb-install')); } catch (x) {} });
-  } catch (e) {}
-  try { var sj = document.createElement('script'); sj.src = 'share.js?v=1'; sj.defer = true; document.head.appendChild(sj); } catch (e) {}
-  try { var nj = document.createElement('script'); nj.src = 'news.js?v=1'; nj.defer = true; document.head.appendChild(nj); } catch (e) {}
-  try { var pj = document.createElement('script'); pj.src = 'plus.js?v=1'; pj.defer = true; document.head.appendChild(pj); } catch (e) {}
+  openBtn = document.getElementById('wbOpen');
+  window.__wbEmbed = { open: function () { open(); waitReady(); }, close: close };
 })();

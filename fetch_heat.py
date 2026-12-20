@@ -69,4 +69,5 @@ def main():
     json.dump(out, open(OUT, 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
     print('wrote', out['ok'])
 
-main()
+if __name__ == "__main__":
+    main()
