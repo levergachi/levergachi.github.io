@@ -255,3 +255,40 @@ header.top{display:flex;align-items:center;gap:10px;min-height:52px;padding:max(
   .cafebadge{background:#123323;color:#86EFAC}
   .leadrow{background:#F7FBFA}
 }
+
+/* ==== 2026-12-26 첫 화면 개편: 검색 → 내 종목 → 오늘 신호 ==== */
+.hs{padding:6px 0 2px}
+.hs h1{font-size:27px;line-height:1.25;font-weight:800;margin:0;letter-spacing:-.045em}
+.hssub{margin:4px 0 12px;font-size:14.5px;color:var(--mute)}
+.hsbox{display:flex;align-items:center;gap:10px;height:58px;padding:0 8px 0 16px;border-radius:17px;background:var(--card);border:2px solid var(--brand);box-shadow:0 12px 26px -18px rgba(15,118,110,.7);color:var(--brand)}
+.hsbox:focus-within{outline:3px solid color-mix(in srgb,var(--brand) 32%,transparent);outline-offset:1px}
+.hsbox svg{flex:none}
+.hsbox input[type=search]{flex:1;min-width:0;height:100%;padding:0;border:0;background:none;color:var(--ink);font:600 18px var(--font);letter-spacing:-.02em;outline:0;-webkit-appearance:none;appearance:none}
+.hsbox input::-webkit-search-cancel-button{display:none}
+.hsbox input::placeholder{color:var(--mute);font-weight:500;opacity:.85}
+.hsbox button{flex:none;width:44px;height:44px;border:0;border-radius:12px;background:none;color:var(--mute);font-size:17px;cursor:pointer}
+.srst{margin:8px 2px 0;font-size:13.5px;color:var(--mute)}.srst:empty{display:none}
+#homeRes{margin-top:10px}
+.hschips{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:10px}
+.hschips[hidden]{display:none}
+.hschips span{font-size:13px;color:var(--mute);margin-right:2px}
+.hschips button{min-height:38px;padding:0 13px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:600 14px var(--font);cursor:pointer}
+.hmh{display:flex;align-items:center;justify-content:space-between}.hmh h2{margin:0}
+.hmh button{min-height:44px;border:0;background:none;color:var(--brand);font:700 14px var(--font);cursor:pointer;padding:0 2px}
+#homeMy .res{margin-top:4px}#homeMy .res li:last-child{margin-bottom:0}
+#homeMy.hm0{box-shadow:none;background:var(--soft);padding:12px 16px}
+.hm0 p{margin:0;display:flex;flex-direction:column}.hm0 span{font-size:13.5px;color:var(--mute)}
+#homeMore{display:flex;flex-direction:column;gap:10px}.mhd{margin:8px 2px 0;font-size:20px}#homeMore>.card{margin:0}
+.ntcity{flex:0 0 auto;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:9px 14px;border-radius:999px;font-size:15px;font-weight:600;text-decoration:none}
+.pempty h2{color:var(--ink)}.pempty p{margin:10px 0 0}
+@media (min-width:1000px){.hs h1{font-size:38px}.hssub{font-size:16px;margin-bottom:16px}.hsbox{height:66px}.hsbox input[type=search]{font-size:20px}#today>#joinQuick{grid-column:1/-1;grid-template-columns:repeat(4,minmax(0,1fr))}#searchOpen{display:none}}
+.hschips{min-height:40px}
+body.at-home #searchOpen{display:none}
+@media (max-width:999px){
+  .hschips{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-inline:calc(var(--rail) * -1);padding-inline:var(--rail)}
+  .hschips::-webkit-scrollbar{display:none}.hschips>*{flex:none}
+  #homeMy:not(.hm0){padding:8px 14px 6px}
+  #homeMy .res{margin:0}
+  #homeMy .res li{border:0;border-top:1px solid var(--line);border-radius:0;padding:8px 0;margin:0;min-height:56px;background:none}
+  #homeMy .res .sbar{display:none}
+}

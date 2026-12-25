@@ -2,7 +2,7 @@
    HTML의 필수 링크(href)와 LG.links는 같은 값이어야 한다. tests/web_contract.py가 대조한다. */
 (function () {
   "use strict";
-  var BUILD = "20261220-01";
+  var BUILD = "20261226-01";
   var LG = window.LG = window.LG || {};
   LG.build = BUILD;
   LG.links = {

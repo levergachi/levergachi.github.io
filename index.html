@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="referrer" content="strict-origin">
-<!-- 새 배포 뒤에도 예전 화면이 남지 않게: 캐시 금지 메타 + 스크립트·스타일은 ?v=20261220-01 로 버전을 붙인다 -->
+<!-- 새 배포 뒤에도 예전 화면이 남지 않게: 캐시 금지 메타 + 스크립트·스타일은 ?v=20261226-01 로 버전을 붙인다 -->
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
 <script>/* 배포 뒤에도 예전 HTML이 캐시에 남아 있으면 한 번만 새로고침해 최신 계산기·시뮬레이터를 보여 준다 */
 (function(){try{
-var B="20261220-01",K="lgp_build";
+var B="20261226-01",K="lgp_build";
 if(sessionStorage.getItem(K)===B)return;
 fetch("build.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.json():null}).then(function(d){
   if(!d||!d.v||d.v===B)return;
@@ -21,10 +21,10 @@ fetch("build.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.o
 }).catch(function(){});
 }catch(e){}})();
 </script>
-<title>레버가치 | 오늘의 신호와 내 돈 계산기</title>
-<meta name="description" content="신호가 뜨고 보류된 이유를 확인하고, 본전까지 필요한 상승률을 계산해 보세요. 틀린 신호까지 원장에 그대로 공개합니다.">
+<title>레버가치 | 내 종목, 지금 몇 점일까?</title>
+<meta name="description" content="종목 이름만 넣으면 저점반전 점수와 모자란 조건을 바로 보여 드려요. 틀린 신호까지 원장에 그대로 공개합니다.">
 <link rel="canonical" href="https://levergachi.github.io/">
-<meta property="og:title" content="레버가치 | 오늘의 신호와 내 돈 계산기">
+<meta property="og:title" content="레버가치 | 내 종목, 지금 몇 점일까?">
 <meta property="og:description" content="신호가 뜨고 보류된 이유를 확인하고, 본전까지 필요한 상승률을 계산해 보세요.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://levergachi.github.io/">
@@ -36,7 +36,7 @@ fetch("build.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.o
 <meta property="og:site_name" content="레버가치">
 <meta property="og:locale" content="ko_KR">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="레버가치 | 오늘의 신호와 내 돈 계산기">
+<meta name="twitter:title" content="레버가치 | 내 종목, 지금 몇 점일까?">
 <meta name="twitter:description" content="신호가 뜨고 보류된 이유를 확인하고, 본전까지 필요한 상승률을 계산해 보세요.">
 <meta name="twitter:image" content="https://levergachi.github.io/og-card.png">
 <meta name="twitter:image:alt" content="반토막이면 두 배 올라야 본전 — -50%에서 본전까지 +100%">
@@ -217,7 +217,7 @@ canvas.levfan{width:100%;height:224px;display:block;margin:6px 0 0}
  .wrap{padding-bottom:104px}
 }
 </style>
-<link rel="stylesheet" href="lg/home.css?v=20261220-01">
+<link rel="stylesheet" href="lg/home.css?v=20261226-01">
 </head>
 <body>
 <div class="wrap">
@@ -246,12 +246,24 @@ canvas.levfan{width:100%;height:224px;display:block;margin:6px 0 0}
 <button role="tab" aria-selected="false" data-t="score">성적표</button>
 <button role="tab" aria-selected="false" data-t="learn">배우기</button>
 <button role="tab" aria-selected="false" data-t="start">시작하기</button>
+<a class="ntcity" data-action="city" href="https://levergachi.github.io/min/room3d.html?go=1">개미시티</a>
 </nav>
 
 
 <div class="layout"><div class="main">
 <section id="today" class="on">
 <div class="card cafebox" id="cafeBox" hidden></div>
+<div class="hs" id="homeSearch">
+<h1 id="hsTitle">내 종목, 지금 몇 점일까?</h1>
+<p class="hssub">종목 이름만 넣으면 점수와 모자란 조건을 바로 보여 드려요.</p>
+<div class="hsbox"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M15.5 15.5 21 21" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+<input id="hq" type="search" enterkeyhint="search" autocomplete="off" spellcheck="false" placeholder="엔비디아, TSLA, 삼성전자" aria-label="종목 이름이나 티커 검색" aria-controls="homeRes">
+<button type="button" id="hqX" aria-label="검색어 지우기" hidden>✕</button></div>
+<p class="srst" id="hqSt" role="status"></p>
+<ul class="res" id="homeRes" hidden></ul>
+<div class="hschips" id="hsChips"></div>
+</div>
+<div class="card" id="homeMy"></div>
 <div class="card radar" id="sigs" aria-busy="true" aria-labelledby="radarTitle">
 <div class="rhd"><h2 id="radarTitle">오늘의 저점매수 신호</h2><span class="asof" id="radarAsOf">불러오는 중</span></div>
 <div class="rstat" id="heroStatus">
@@ -262,6 +274,23 @@ canvas.levfan{width:100%;height:224px;display:block;margin:6px 0 0}
 <div class="rlead" id="radarLead"><div class="leadrow sk" aria-hidden="true"></div></div>
 <p class="rstate" id="radarState"></p>
 </div>
+<div id="joinQuick">
+<a id="goTelegram" class="jq tg" href="https://t.me/lever_stock_bot?start=web" target="_blank" rel="noopener noreferrer"><i aria-hidden="true">✈️</i><span><b>텔레그램 신호봇</b><small>다음 신호 알림</small></span></a>
+<a id="goKakao" class="jq kk" href="https://open.kakao.com/o/gq92qKDi" target="_blank" rel="noopener noreferrer"><i aria-hidden="true">💬</i><span><b>무료 카카오톡</b><small>초보 안내·질문</small></span></a>
+<a id="joinHelp" class="jq sm" href="#start">처음 오셨나요?</a>
+<a id="cafeRead" class="jq sm" href="https://cafe.naver.com/likeusstock" target="_blank" rel="noopener noreferrer">☕ 미주미 글 보기</a>
+</div>
+<div class="card" id="wbChg" aria-live="polite"><h2>📈 지난 방문과 달라진 점</h2><p class="mute">불러오는 중…</p></div>
+<div class="card" id="radarFull" hidden></div>
+<div class="card" id="near"><h2>보류·문턱 종목</h2><p class="mute">불러오는 중…</p></div>
+<div id="marketHome" aria-labelledby="mktTitle">
+<div class="mkhd"><h2 id="mktTitle">시장 한눈에</h2><span class="asof" id="mktFear">—</span></div>
+<div class="card" id="weather"><h2>시장 날씨</h2><p class="mute">불러오는 중…</p></div>
+<div class="card" id="dist"></div>
+<div class="card" id="hot" style="display:none"></div>
+<div id="slotHeat"></div><div id="slotNews"></div><div id="slotCal"></div>
+</div>
+<div id="homeMore"><h2 class="mhd">계산기와 놀거리</h2>
 <div id="toolStrip" role="group" aria-label="내 돈 계산기">
 <button type="button" class="tool t1" id="goCalc" aria-label="내 손익과 본전 계산"><i aria-hidden="true">📉</i><b>물림 탈출</b><small>본전까지 %</small></button>
 <button type="button" class="tool t2" id="goLev" aria-label="본주 원복과 일간 레버리지 비교"><i aria-hidden="true">⚡</i><b>원복·3배</b><small>3배 녹는 이유</small></button>
@@ -273,15 +302,16 @@ canvas.levfan{width:100%;height:224px;display:block;margin:6px 0 0}
 <div class="citytabs" role="group" aria-label="광장 미리보기"><button type="button" id="cityTopic" aria-pressed="false">핫토픽</button><button type="button" id="cityRank" aria-pressed="false">주간 랭킹</button><button type="button" id="cityChat" aria-pressed="false">광장 채팅</button></div>
 <p class="citybody" id="cityBody">대화·보스 사냥·시세를 광장에서 확인하세요.</p><span id="cityTime" hidden></span>
 </div>
-<div id="joinQuick">
-<a id="goTelegram" class="jq tg" href="https://t.me/lever_stock_bot?start=web" target="_blank" rel="noopener noreferrer"><i aria-hidden="true">✈️</i><span><b>텔레그램 신호봇</b><small>다음 신호 알림</small></span></a>
-<a id="goKakao" class="jq kk" href="https://open.kakao.com/o/gq92qKDi" target="_blank" rel="noopener noreferrer"><i aria-hidden="true">💬</i><span><b>무료 카카오톡</b><small>초보 안내·질문</small></span></a>
-<a id="joinHelp" class="jq sm" href="#start">처음 오셨나요?</a>
-<a id="cafeRead" class="jq sm" href="https://cafe.naver.com/likeusstock" target="_blank" rel="noopener noreferrer">☕ 미주미 글 보기</a>
 </div>
-<div class="card" id="wbChg" aria-live="polite"><h2>📈 지난 방문과 달라진 점</h2><p class="mute">불러오는 중…</p></div>
-<div class="card" id="radarFull" hidden></div>
-<div class="card" id="near"><h2>보류·문턱 종목</h2><p class="mute">불러오는 중…</p></div>
+<div class="card" id="todayplay"></div>
+<div class="card"><details class="gl" id="gradeline"><summary><b>등급</b> 100점 만점 <span class="gp"><span class="gb g-S">S</span> 72↑</span><span class="gp"><span class="gb g-A">A</span> 60↑</span><span class="gp"><span class="gb g-B">B</span> 45↑</span><span class="gp"><span class="gb g-C">C</span> 30↑</span><span class="gp"><span class="gb g-D">D</span> 그 아래</span></summary>
+<h2>이 봇은 무엇을 찾나요?</h2>
+<p>네 가지가 동시에 켜지는 순간만 신호로 보내요.</p>
+<div class="cond"><div><span>🧱</span><span><b>눌림목</b><em>충분히 싸지고 바닥을 다졌나</em></span></div>
+<div><span>💎</span><span><b>회사 체력</b><em>돈을 벌고 있고 이익 전망이 나쁘지 않나</em></span></div>
+<div><span>📈</span><span><b>상승 모멘텀</b><em>다시 오르기 시작했나</em></span></div>
+<div><span>🧮</span><span><b>종합 점수</b><em>세 가지를 합친 점수가 기준을 넘었나</em></span></div></div>
+<p class="mute">네 조건을 다 통과해도 최근 흐름이 내리막이면 알림을 잠시 보류해요. 보류 이유는 위 '보류·문턱 종목'에서 그대로 보여 드려요.</p></details></div>
 <div class="card community" id="community">
 <h2>레버가치 채널</h2>
 <p class="mute">쇼츠·릴스에서 본 질문의 답은 여기, 더 긴 이야기는 채널에서 이어져요.</p>
@@ -293,22 +323,6 @@ canvas.levfan{width:100%;height:224px;display:block;margin:6px 0 0}
 <a id="cafeJoin" href="https://cafe.naver.com/likeusstock" target="_blank" rel="noopener noreferrer">☕ 미주미 홈에서 가입하기</a>
 </div>
 </div>
-<div id="marketHome" aria-labelledby="mktTitle">
-<div class="mkhd"><h2 id="mktTitle">시장 한눈에</h2><span class="asof" id="mktFear">—</span></div>
-<div class="card" id="weather"><h2>시장 날씨</h2><p class="mute">불러오는 중…</p></div>
-<div class="card" id="dist"></div>
-<div class="card" id="hot" style="display:none"></div>
-<div id="slotHeat"></div><div id="slotNews"></div><div id="slotCal"></div>
-</div>
-<div class="card" id="todayplay"></div>
-<div class="card"><details class="gl" id="gradeline"><summary><b>등급</b> 100점 만점 <span class="gp"><span class="gb g-S">S</span> 72↑</span><span class="gp"><span class="gb g-A">A</span> 60↑</span><span class="gp"><span class="gb g-B">B</span> 45↑</span><span class="gp"><span class="gb g-C">C</span> 30↑</span><span class="gp"><span class="gb g-D">D</span> 그 아래</span></summary>
-<h2>이 봇은 무엇을 찾나요?</h2>
-<p>네 가지가 동시에 켜지는 순간만 신호로 보내요.</p>
-<div class="cond"><div><span>🧱</span><span><b>눌림목</b><em>충분히 싸지고 바닥을 다졌나</em></span></div>
-<div><span>💎</span><span><b>회사 체력</b><em>돈을 벌고 있고 이익 전망이 나쁘지 않나</em></span></div>
-<div><span>📈</span><span><b>상승 모멘텀</b><em>다시 오르기 시작했나</em></span></div>
-<div><span>🧮</span><span><b>종합 점수</b><em>세 가지를 합친 점수가 기준을 넘었나</em></span></div></div>
-<p class="mute">네 조건을 다 통과해도 최근 흐름이 내리막이면 알림을 잠시 보류해요. 보류 이유는 위 '보류·문턱 종목'에서 그대로 보여 드려요.</p></details></div>
 </section>
 
 
@@ -537,13 +551,13 @@ canvas.levfan{width:100%;height:224px;display:block;margin:6px 0 0}
 <div class="lgpanel"><div class="lghd"><b id="lgSheetTitle">메뉴</b><button type="button" class="tbtn ico" id="lgSheetX" aria-label="닫기">✕</button></div><div id="lgSheetBody"></div></div>
 </div>
 
-<script defer src="lg/config.js?v=20261220-01"></script>
-<script defer src="lg/data.js?v=20261220-01"></script>
-<script defer src="lg/router.js?v=20261220-01"></script>
-<script defer src="lg/radar.js?v=20261220-01"></script>
-<script defer src="lg/metrics.js?v=20261220-01"></script>
-<script defer src="lev.js?v=20261220-01"></script>
-<script defer src="tax.js?v=20261220-01"></script>
-<script defer src="lg/app.js?v=20261220-01"></script>
+<script defer src="lg/config.js?v=20261226-01"></script>
+<script defer src="lg/data.js?v=20261226-01"></script>
+<script defer src="lg/router.js?v=20261226-01"></script>
+<script defer src="lg/radar.js?v=20261226-01"></script>
+<script defer src="lg/metrics.js?v=20261226-01"></script>
+<script defer src="lev.js?v=20261226-01"></script>
+<script defer src="tax.js?v=20261226-01"></script>
+<script defer src="lg/app.js?v=20261226-01"></script>
 </body>
 </html>

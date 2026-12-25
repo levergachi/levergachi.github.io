@@ -18,7 +18,7 @@ function save(){try{localStorage.setItem("lgp1",JSON.stringify(MEM))}catch(e){}}
 /* ---- 탭 ---- */
 var CURTAB="today";
 function tab(id,opts){
-  opts=opts||{};if(LG.TABS.indexOf(id)<0)id="today";CURTAB=id;
+  opts=opts||{};if(LG.TABS.indexOf(id)<0)id="today";CURTAB=id;document.body.classList.toggle("at-home",id==="today");
   document.querySelectorAll(".main > section").forEach(function(s){s.classList.toggle("on",s.id===id)});
   document.querySelectorAll("#mainTabs button[data-t]").forEach(function(b){b.setAttribute("aria-selected",b.dataset.t===id?"true":"false");b.tabIndex=b.dataset.t===id?0:-1});
   document.querySelectorAll(".mnav [data-t]").forEach(function(b){b.setAttribute("aria-current",b.dataset.t===id?"true":"false")});
@@ -128,7 +128,7 @@ function renderMarket(){
     hh.querySelectorAll("button").forEach(function(e){e.addEventListener("click",function(){openStock(e.dataset.t)})})}
   else{hh.style.display="none";hh.innerHTML=""}
 }
-function renderToday(){renderRadar();renderNear();renderMarket();renderTodayPlay();
+function renderToday(){renderHomeChips();renderHomeMy();renderWide();renderRadar();renderNear();renderMarket();renderTodayPlay();
   var sg=$("#sigs");if(sg&&G!==undefined)sg.setAttribute("aria-busy","false")}
 
 /* ---- 종목 카드 ---- */
@@ -161,9 +161,14 @@ function cardHTML(t){var x=findS(t);if(!x)return"";var mine=MEM.my.indexOf(t)>=0
    '<div><button class="btn ghost" data-a="chart">📈 차트</button><button class="btn ghost" data-a="pro">🔬 전문가 보기</button><button class="btn ghost" data-a="my">'+(mine?'⭐ 담았어요 (빼기)':'☆ 내 종목에 담기')+'</button><button class="btn ghost" data-a="card">📤 카드 이미지</button>'+(D&&D.pg&&D.pg.indexOf(t)>=0?'<a class="btn ghost" href="s/'+encodeURIComponent(t)+'/" style="text-decoration:none">📄 종목 페이지</a>':'')+'</div>'+
    '<div class="ex"></div><p class="mute">조건이 맞았다는 뜻이지 사라는 뜻이 아니에요. 판단과 책임은 본인에게 있어요.</p></div>';
 }
+function renderWide(){
+  var P=$("#panel");if(!P||PL.length)return;
+  var s=D&&innerWidth>=1000?(D.signals||[]).filter(function(x){return lane(x)==="sig"}).slice(0,6):[];
+  P.innerHTML='<div class="card pempty">'+(s.length?'<h2>지금 신호 구간</h2><ul class="res">'+s.map(li).join("")+'</ul>':'')+'<p>종목을 누르면 이 자리에 정보가 열려요. 최대 4개까지 비교할 수 있어요.</p></div>';bindList(P);
+}
 function renderPanel(){
   var P=$("#panel");document.body.classList.toggle("pl-open",PL.length>0);
-  if(!PL.length){P.innerHTML='<div class="card pempty">종목을 누르면 여기에 정보가 열려요.<br>최대 4개까지 쌓아 두고 비교할 수 있어요.</div>';return}
+  if(!PL.length){renderWide();return}
   var head='<div class="ph"><button class="btn ghost back" data-a="back">← 닫기</button><b>종목 정보 '+PL.length+'/4</b><span>'+(PL.length>=2&&!CMPV?'<button class="btn ghost" data-a="cmp">⚖ 비교하기</button>':'')+'<button class="btn ghost" data-a="close">모두 닫기</button></span></div>';
   if(CMPV){renderCompare(P,head);return}
   P.innerHTML=head+PL.map(cardHTML).join("");
@@ -178,7 +183,7 @@ $("#panel").addEventListener("click",function(e){var b=e.target.closest("[data-a
 $("#panel").addEventListener("change",function(e){var b=e.target;if(b.dataset&&b.dataset.a==="ck"){CK[b.closest(".pcard").dataset.t]=b.checked}});
 $("#scrim").addEventListener("click",closeAll);
 document.addEventListener("keydown",function(e){if(e.key==="Escape"&&PL.length)closeAll()});
-function toggleMy(t){var i=MEM.my.indexOf(t);if(i>=0)MEM.my.splice(i,1);else MEM.my.push(t);save();if($("#my").classList.contains("on"))renderMy()}
+function toggleMy(t){var i=MEM.my.indexOf(t);if(i>=0)MEM.my.splice(i,1);else MEM.my.push(t);save();renderHomeMy();if($("#my").classList.contains("on"))renderMy()}
 function load(name,key,fn,el){if(window[key])return fn(window[key]);get(name).then(function(d){window[key]=d;fn(d)}).catch(function(){if(el)el.innerHTML='<p class="mute">불러오지 못했어요. 잠시 뒤에 다시 눌러 주세요.</p>'})}
 function showChart(t,ex){
   ex.innerHTML='<p class="mute">차트를 불러오는 중…</p>';
@@ -240,17 +245,58 @@ function drawMulti(cv,ser){
 /* ---- 검색 ---- */
 function norm(s){return String(s||"").toLowerCase().replace(/\s+/g,"")}
 function core(n){return norm(String(n).replace(/\([^)]*\)/g,""))}
-function search(){
-  if(!ST)return;var raw=$("#q").value,q=norm(raw),ul=$("#res");
-  if(!q){ul.innerHTML="";return}
+function matchStocks(raw){var q=norm(raw);if(!ST||!q)return [];
   var r=ST.items.filter(function(i){return norm(i.t)===q||core(i.n)===q});
   if(!r.length)r=ST.items.filter(function(i){return norm(i.t).indexOf(q)===0||norm(i.n).indexOf(q)>=0});
   if(!r.length&&q.length>=4){r=ST.items.filter(function(i){var c=core(i.n);return (c.length>=2&&q.indexOf(c)>=0)||(i.t.length>=3&&new RegExp("(^|[^a-z0-9])"+i.t.toLowerCase().replace(/[^a-z0-9]/g,"")+"($|[^a-z0-9])").test(raw.toLowerCase()))})}
+  return r}
+function search(){
+  if(!ST)return;var raw=$("#q").value,q=norm(raw),ul=$("#res");
+  if(!q){ul.innerHTML="";return}
+  var r=matchStocks(raw);
   if(r.length===1&&(norm(r[0].t)===q||core(r[0].n)===q||q.length>=4)){ul.innerHTML=li(r[0]);bindList(ul);openStock(r[0].t);return}
   r=r.slice(0,12);
   ul.innerHTML=r.length?r.map(li).join(""):'<li class="plain">찾는 종목이 없어요. 봇이 보는 약 '+ST.items.length+'개 종목 중에서만 찾을 수 있어요.</li>';
   bindList(ul);
 }
+/* ---- 홈: 검색 · 내 종목 (2026-12-26 첫 화면 개편) ---- */
+var HERR=false;
+function laneOf(t){if(!D)return "";function has(a){return (a||[]).some(function(x){return x.t===t})}
+  return has((D.signals||[]).filter(function(x){return lane(x)==="sig"}))?"sig":has(D.hold)?"hold":has(D.near)?"near":""}
+function homeSearch(){
+  var q=$("#hq"),ul=$("#homeRes"),st=$("#hqSt"),ch=$("#hsChips"),raw=q?q.value:"";if(!q||!ul)return;
+  $("#hqX").hidden=!raw;
+  if(!norm(raw)){ul.hidden=true;ul.innerHTML="";st.textContent="";ch.hidden=false;return}
+  ch.hidden=true;
+  if(!ST){st.textContent=HERR?"종목 목록을 불러오지 못했어요. 잠시 뒤에 다시 검색해 주세요.":"종목 목록을 불러오는 중이에요…";return}
+  var r=matchStocks(raw),n=r.length;ul.hidden=false;
+  st.textContent=n?(n>6?n+"개 중 6개를 보여 드려요. 이름을 더 적으면 좁혀져요.":""):"";
+  ul.innerHTML=n?r.slice(0,6).map(li).join(""):'<li class="plain">봇이 보는 '+ST.items.length+'종목 안에는 없어요. 다른 이름이나 티커로 찾아보세요.</li>';
+  bindList(ul);
+}
+function goHomeSearch(){ensureStocks().then(function(){HERR=false;homeSearch()},function(){HERR=true;homeSearch()})}
+function renderHomeChips(){
+  var b=$("#hsChips");if(!b||!D)return;var h=(D.hot||[]).slice(0,5);
+  if(!h.length){b.innerHTML="";return}
+  b.innerHTML='<span>많이 찾는 종목</span>'+h.map(function(x){return '<button type="button" data-t="'+esc(x.t)+'">'+esc(String(x.n).replace(/\([^)]*\)/g,""))+'</button>'}).join("");
+  b.querySelectorAll("button").forEach(function(e){e.addEventListener("click",function(){openStock(e.dataset.t)})});
+}
+function renderHomeMy(){
+  var b=$("#homeMy");if(!b)return;
+  if(!MEM.my.length){b.className="card hm0";b.innerHTML='<p><b>내 종목을 담아 두세요</b><span>검색한 종목에서 ☆를 누르면 다음부터 여기에 바로 보여요. 로그인은 필요 없어요.</span></p>';return}
+  b.className="card";
+  if(!ST){b.innerHTML='<div class="hmh"><h2>내 종목 '+MEM.my.length+'</h2></div><ul class="res">'+MEM.my.slice(0,3).map(function(t){return '<li class="plain"><span class="nm"><b>'+esc(t)+'</b><small>불러오는 중…</small></span></li>'}).join("")+'</ul>';return}
+  var L={sig:0,hold:1,near:2,"":3},r=MEM.my.map(findS).filter(Boolean);
+  r.sort(function(x,y){return L[laneOf(x.t)]-L[laneOf(y.t)]||(y.s||0)-(x.s||0)});
+  b.innerHTML='<div class="hmh"><h2>내 종목 '+r.length+'</h2><button type="button" id="hmAll">모두 보기 ›</button></div><ul class="res">'+r.slice(0,3).map(li).join("")+'</ul>';
+  bindList(b);$("#hmAll").addEventListener("click",function(){tab("my",{push:true});window.scrollTo(0,0)});
+}
+(function(){var q=$("#hq");if(!q)return;var comp=false;
+  q.addEventListener("compositionstart",function(){comp=true});q.addEventListener("compositionend",function(){comp=false;goHomeSearch()});
+  q.addEventListener("input",function(){homeSearch();goHomeSearch()});
+  q.addEventListener("focus",function(){ensureStocks().catch(function(){});LG.track("home_search")});
+  q.addEventListener("keydown",function(e){if(e.key!=="Enter"||e.isComposing||comp)return;e.preventDefault();ensureStocks().then(function(){var r=matchStocks(q.value);homeSearch();if(r.length){q.blur();openStock(r[0].t)}},function(){HERR=true;homeSearch()})});
+  $("#hqX").addEventListener("click",function(){q.value="";homeSearch();q.focus()})})();
 function renderMy(){
   var ul=$("#mylist");if(!ST){ul.innerHTML='<li class="plain">불러오는 중…</li>';return}
   var r=MEM.my.map(findS).filter(Boolean);
@@ -258,7 +304,7 @@ function renderMy(){
   bindList(ul);
   var b=$("#mybanner");b.innerHTML="";
   if(IMP.length){var nm=IMP.map(function(t){return findS(t).n}).join(", ");b.innerHTML='<div class="note"><b>링크에서 '+IMP.length+'종목을 찾았어요</b><br>'+esc(nm)+'<br><button class="btn" id="impOk">내 종목에 합치기</button><button class="btn ghost" id="impNo">무시</button></div>';
-    $("#impOk").addEventListener("click",function(){IMP.forEach(function(t){if(MEM.my.indexOf(t)<0)MEM.my.push(t)});IMP=[];save();renderMy()});
+    $("#impOk").addEventListener("click",function(){IMP.forEach(function(t){if(MEM.my.indexOf(t)<0)MEM.my.push(t)});IMP=[];save();renderHomeMy();renderMy()});
     $("#impNo").addEventListener("click",function(){IMP=[];renderMy()})}
   var tl=$("#mytools");
   if(r.length){var link="https://levergachi.github.io/#my="+MEM.my.join(","),tgcmd="관심 "+MEM.my.slice(0,20).join(", ");
@@ -707,7 +753,7 @@ function initTax(){
 /* ---- 지연 로드: 필요한 화면에서만 ---- */
 var STP=null,PLAYP=null,LEARNP=null,LEVRP=null,LEDGERP=null;
 function ensureStocks(){if(ST)return Promise.resolve(ST);if(STP)return STP;
-  STP=get("stocks.json").then(function(s){ST=s;search();if(CURTAB==="my")renderMy();renderDist();return s},function(e){STP=null;throw e});return STP}
+  STP=get("stocks.json").then(function(s){ST=s;search();homeSearch();renderHomeMy();if(CURTAB==="my")renderMy();renderDist();return s},function(e){STP=null;throw e});return STP}
 function ensurePlay(){if(PLAYP)return PLAYP.then(renderPlay);
   PLAYP=Promise.allSettled([get("quiz.json").then(function(q){QZ=q}),get("nasdaq.json").then(function(n){NS=n})]).then(function(){renderTodayPlay()});
   renderPlay();return PLAYP.then(renderPlay)}
@@ -743,7 +789,7 @@ document.addEventListener("keydown",function(e){if(e.key==="Escape"){var sh=$("#
   document.querySelectorAll(".mnav [data-action]").forEach(function(b){b.addEventListener("click",function(e){var a=b.dataset.action;
     if(a==="tools"||a==="more"){e.preventDefault();openSheet(a,b)}})})})();
 /* ---- 검색 열기 ---- */
-(function(){var so=$("#searchOpen");if(so)so.addEventListener("click",function(){tab("find",{push:true});window.scrollTo(0,0);ensureStocks();var q=$("#q");if(q)q.focus()})})();
+(function(){var so=$("#searchOpen");if(so)so.addEventListener("click",function(){var hq=$("#hq");if(CURTAB==="today"&&hq){window.scrollTo(0,0);hq.focus();return}tab("find",{push:true});window.scrollTo(0,0);ensureStocks();var q=$("#q");if(q)q.focus()})})();
 (function(){var q=$("#q");if(!q)return;var comp=false;q.addEventListener("compositionstart",function(){comp=true});q.addEventListener("compositionend",function(){comp=false;ensureStocks().then(search)});
   q.addEventListener("input",function(){if(!comp)ensureStocks().then(search)});q.addEventListener("focus",function(){ensureStocks()})})();
 /* ---- 레이더 버튼 ---- */
@@ -764,7 +810,7 @@ function watchMarket(){if(MKT_WATCH)return;MKT_WATCH=true;var mh=$("#marketHome"
     if(window.innerWidth<1000||e.metaKey||e.ctrlKey||e.shiftKey||e.button!==0)return;
     e.preventDefault();var href=a.href;
     LG.loadModule("embed").then(function(){if(window.__wbEmbed&&window.__wbEmbed.open)window.__wbEmbed.open();else location.assign(href)},function(){location.assign(href)})});
-  document.querySelectorAll(".mnav [data-action=city]").forEach(function(b){b.addEventListener("click",function(e){if(window.innerWidth>=1000){e.preventDefault();a.click()}})});
+  document.querySelectorAll(".mnav [data-action=city],#mainTabs [data-action=city]").forEach(function(b){b.addEventListener("click",function(e){if(window.innerWidth>=1000){e.preventDefault();a.click()}})});
   var MSG={cityTopic:"오늘의 토론 주제는 광장 토론장에서 바로 볼 수 있어요.",cityRank:"이번 주 XP 랭킹은 게임 안 🏆에서 확인해요.",cityChat:"광장 대화는 입장하면 바로 보여요. 이 페이지는 대화 원문을 받아 오지 않아요."};
   ["cityTopic","cityRank","cityChat"].forEach(function(id){var b=$("#"+id);if(b)b.addEventListener("click",function(){
     document.querySelectorAll(".citytabs button").forEach(function(x){x.setAttribute("aria-pressed",x===b?"true":"false")});
@@ -812,10 +858,9 @@ function applyRoute(rt){
   /* 첫 정규화는 replace: 민감한 입력·UTM을 주소창에서 지운다 */
   HASHKEEP=true;tab(rt.tab,{write:false});HASHKEEP=false;
   if(!stocksRoute)afterLoad(function(){try{history.replaceState({lg:1,tab:rt.tab},"",location.pathname+(rt.tab==="today"?"":"#"+rt.tab))}catch(e){}});
-  if(rt.view==="city"){var cp=$("#cityPreview");if(cp){cp.classList.add("focus");setTimeout(function(){cp.scrollIntoView({block:"center",behavior:"auto"});var w=$("#wbOpen");if(w)w.focus()},80)}}
+  if(rt.view==="city"){var cp=$("#cityPreview");if(cp){cp.classList.add("focus");$("#today").insertBefore(cp,$("#today").firstChild);setTimeout(function(){cp.scrollIntoView({block:"center",behavior:"auto"});var w=$("#wbOpen");if(w)w.focus()},80)}}
   if(rt.view==="market")setTimeout(function(){openMarket(true)},120);
   if(rt.view==="radar"&&!rt.ticker)setTimeout(function(){var s=$("#sigs");if(s)s.scrollIntoView({block:"start"})},60);
-  if(rt.kind==="app")setTimeout(function(){var c=$("#wbChg");if(c)c.scrollIntoView({block:"start"})},300);
   if(stocksRoute){
     var base=rt.kind==="import"?"my":"find";
     try{history.replaceState({lg:1,tab:base},"",location.pathname)}catch(e){}
@@ -857,6 +902,7 @@ var LASTHASH=location.hash;
 window.addEventListener("hashchange",function(){if(location.hash===LASTHASH)return;LASTHASH=location.hash;var rt=LG.parseRoute(location);if(rt.kind==="default")return;applyRoute(rt);window.scrollTo(0,0)});
 /* ---- 시작 ---- */
 renderPanel();
+renderHomeMy();
 initCalc();
 initLev();
 initTax();
@@ -865,6 +911,7 @@ LG.getJSON("lg/content.json").then(function(c){if(c&&c.version===1&&c.posts&&typ
 applyRoute(LG.route);
 renderCafe(LG.route);
 loadMain(false).then(schedule);
+if(MEM.my.length)ensureStocks().catch(function(){});
 /* 미정산 예측이 있으면 첫 유휴 때 한 번 정산 */
 if((MEM.preds||[]).some(function(p){return !p.res}))idle(function(){get("nasdaq.json").then(function(n){NS=n;renderPred()}).catch(function(){})});
 window.__lg={tab:tab,openStock:openStock,route:LG.route,state:function(){return {D:!!D,G:G===undefined?"pending":G===null?"fail":"ok",ST:!!ST,tab:CURTAB,PL:PL.slice()}}};
